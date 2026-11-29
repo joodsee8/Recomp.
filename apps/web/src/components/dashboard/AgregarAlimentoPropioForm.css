@@ -1,0 +1,28 @@
+.agregar-propio {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+
+.agregar-propio-nota {
+  color: var(--color-text-muted);
+  font-size: 0.9rem;
+  line-height: 1.5;
+}
+
+.agregar-propio-form {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+
+.agregar-propio-macros {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--space-3);
+}
+
+.agregar-propio-creado {
+  color: var(--color-exito);
+  font-weight: 700;
+}

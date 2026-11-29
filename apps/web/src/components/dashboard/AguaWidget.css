@@ -1,0 +1,32 @@
+.agua-widget {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+
+.agua-widget-total {
+  font-size: 1rem;
+  line-height: 1.5;
+}
+
+.agua-widget-barra {
+  height: 1rem;
+  border: var(--borde) solid var(--color-border);
+  border-radius: var(--radius-sm);
+  background: var(--color-pantalla);
+  overflow: hidden;
+}
+
+.agua-widget-barra-relleno {
+  height: 100%;
+  background: var(--color-grasa);
+  transition: width 0.3s ease;
+}
+
+.agua-widget-botones {
+  display: flex;
+  gap: var(--space-3);
+}
+.agua-widget-botones .boton {
+  flex: 1;
+}

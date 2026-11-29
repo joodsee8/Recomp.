@@ -180,6 +180,8 @@ export interface AlimentoCatalogo {
   macrosPor100g: Macros;
   porcionComunG?: number;
   porcionComunNombre?: string;
+  /** true si el alimento lo creó el propio usuario (POST /alimentos). */
+  esPersonalizado?: boolean;
 }
 
 export interface ComidaResumen {
@@ -209,6 +211,62 @@ export interface ResumenDelDia {
   porcentajeCumplido: PorcentajeCumplido;
   /** 'personal' si el día se calculó con el perfil del usuario, 'general' si usó la meta de dieta.json. */
   metaOrigen?: MetaOrigen;
+}
+
+// ---------- Dieta (plan semanal) ----------
+
+/** 0 = lunes … 6 = domingo. */
+export type TipoComida = 'desayuno' | 'comida' | 'cena' | 'snack';
+
+export interface ComidaPlan {
+  tipo: TipoComida;
+  alimentoId?: string;
+  comidaId?: string;
+  cantidadG?: number;
+  porciones?: number;
+  /** Nombre a mostrar (alimento o comida del catálogo) o texto libre. */
+  nombreLibre?: string;
+}
+
+export interface DiaPlan {
+  dia: number;
+  comidas: ComidaPlan[];
+}
+
+export interface PlanDieta {
+  dias: DiaPlan[];
+}
+
+export interface ItemCompra {
+  alimentoId: string;
+  nombre: string;
+  categoria: string;
+  totalG: number;
+}
+
+// ---------- Peso ----------
+
+export interface PesoRegistro {
+  fecha: string;
+  pesoKg: number;
+}
+
+export interface TendenciaPeso {
+  registros: number;
+  inicioKg: number;
+  actualKg: number;
+  cambioKg: number;
+  dias: number;
+  cambioPorSemanaKg: number;
+}
+
+// ---------- Agua ----------
+
+export interface AguaHoy {
+  fecha: string;
+  totalMl: number;
+  metaMl: number;
+  porcentaje: number;
 }
 
 // ---------- Logros ----------

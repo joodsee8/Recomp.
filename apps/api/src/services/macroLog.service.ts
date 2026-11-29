@@ -75,7 +75,13 @@ export async function registrarAlimentoConsumido(
     throw new AppError(400, 'cantidadG debe ser mayor a 0');
   }
 
-  const alimento = await Alimento.findOne({ alimentoId });
+  // Un usuario solo puede registrar alimentos del catálogo semilla (sin
+  // userId) o SUS alimentos personalizados: sin este filtro, cualquiera
+  // podría registrar el alimento personalizado de otro conociendo su id.
+  const alimento = await Alimento.findOne({
+    alimentoId,
+    $or: [{ userId: null }, { userId }]
+  });
   if (!alimento) {
     throw new AppError(404, `No existe un alimento con alimentoId "${alimentoId}"`);
   }

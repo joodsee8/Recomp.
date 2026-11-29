@@ -1,4 +1,4 @@
-import { Schema, model, Document } from 'mongoose';
+import { Schema, model, Document, Types } from 'mongoose';
 
 /**
  * Alimento
@@ -7,6 +7,11 @@ import { Schema, model, Document } from 'mongoose';
  * guardan SIEMPRE normalizados por cada 100g: es la unidad universal que
  * permite escalar a cualquier cantidad consumida sin tener que guardar
  * combinaciones precalculadas.
+ *
+ * Los alimentos del catálogo semilla no tienen `userId` ni
+ * `esPersonalizado` (son de todos). Los alimentos personalizados que crea
+ * un usuario llevan su `userId` y `esPersonalizado: true`, y solo los ve
+ * su dueño.
  */
 
 export interface IMacrosPor100g {
@@ -25,6 +30,10 @@ export interface IAlimento extends Document {
   macrosPor100g: IMacrosPor100g;
   porcionComunG?: number;
   porcionComunNombre?: string;
+  /** Dueño del alimento. Ausente (null) en el catálogo semilla, compartido. */
+  userId?: Types.ObjectId;
+  /** true solo en alimentos creados por un usuario desde la app. */
+  esPersonalizado?: boolean;
   createdAt: Date;
   updatedAt: Date;
 }
@@ -54,7 +63,9 @@ const AlimentoSchema = new Schema<IAlimento>(
     marca: { type: String, trim: true },
     macrosPor100g: { type: MacrosPor100gSchema, required: true },
     porcionComunG: { type: Number, min: 0 },
-    porcionComunNombre: { type: String, trim: true }
+    porcionComunNombre: { type: String, trim: true },
+    userId: { type: Schema.Types.ObjectId, ref: 'User', index: true },
+    esPersonalizado: { type: Boolean, default: false }
   },
   { timestamps: true }
 );

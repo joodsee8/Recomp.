@@ -4,7 +4,7 @@ import { buscarAlimentos } from '../../services/alimentos.service';
 import './AgregarAlimentoForm.css';
 
 interface Props {
-  onAgregar: (alimentoId: string, cantidadG: number) => Promise<void>;
+  onAgregar: (alimentoId: string, cantidadG: number, alimento: AlimentoCatalogo) => Promise<void>;
 }
 
 export function AgregarAlimentoForm({ onAgregar }: Props) {
@@ -49,7 +49,7 @@ export function AgregarAlimentoForm({ onAgregar }: Props) {
     setEnviando(true);
     setError(null);
     try {
-      await onAgregar(seleccionado.alimentoId, cantidad);
+      await onAgregar(seleccionado.alimentoId, cantidad, seleccionado);
       setBusqueda('');
       setResultados([]);
       setSeleccionado(null);

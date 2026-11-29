@@ -1,6 +1,7 @@
 import { useEffect, useState, type FormEvent } from 'react';
-import type { Macros, NivelActividad, Objetivo, Perfil, Sexo } from '../types/api';
+import type { Macros, NivelActividad, Objetivo, Perfil, PesoRegistro, Sexo, TendenciaPeso } from '../types/api';
 import * as perfilService from '../services/perfil.service';
+import * as pesoService from '../services/peso.service';
 import './PerfilPage.css';
 
 const NIVELES_ACTIVIDAD: { valor: NivelActividad; etiqueta: string }[] = [
@@ -41,6 +42,25 @@ export function PerfilPage() {
   const [error, setError] = useState<string | null>(null);
   const [guardado, setGuardado] = useState(false);
 
+  const [pesoNuevo, setPesoNuevo] = useState('');
+  const [ultimoPeso, setUltimoPeso] = useState<PesoRegistro | null>(null);
+  const [tendencia, setTendencia] = useState<TendenciaPeso | null>(null);
+  const [registrandoPeso, setRegistrandoPeso] = useState(false);
+  const [errorPeso, setErrorPeso] = useState<string | null>(null);
+  const [pesoGuardado, setPesoGuardado] = useState(false);
+
+  useEffect(() => {
+    pesoService
+      .obtenerPesos()
+      .then(({ registros, tendencia: tendenciaRecibida }) => {
+        if (registros.length > 0) setUltimoPeso(registros[registros.length - 1]);
+        setTendencia(tendenciaRecibida);
+      })
+      .catch(() => {
+        // Sin registros de peso todavía: la sección muestra el estado vacío.
+      });
+  }, []);
+
   useEffect(() => {
     perfilService
       .obtenerPerfil()
@@ -67,6 +87,30 @@ export function PerfilPage() {
       setError(e instanceof Error ? e.message : 'No se pudo guardar tu perfil');
     } finally {
       setGuardando(false);
+    }
+  }
+
+  async function manejarSubmitPeso(evento: FormEvent) {
+    evento.preventDefault();
+    const peso = Number(pesoNuevo);
+    if (!peso || peso <= 0) {
+      setErrorPeso('El peso tiene que ser mayor a 0');
+      return;
+    }
+    setErrorPeso(null);
+    setPesoGuardado(false);
+    setRegistrandoPeso(true);
+    try {
+      const { registro } = await pesoService.registrarPeso(peso);
+      setUltimoPeso(registro);
+      setPesoNuevo('');
+      setPesoGuardado(true);
+      const { tendencia: tendenciaRecibida } = await pesoService.obtenerPesos();
+      setTendencia(tendenciaRecibida);
+    } catch (e) {
+      setErrorPeso(e instanceof Error ? e.message : 'No se pudo registrar el peso');
+    } finally {
+      setRegistrandoPeso(false);
     }
   }
 
@@ -211,6 +255,46 @@ export function PerfilPage() {
           {guardando ? 'Guardando…' : 'Guardar perfil'}
         </button>
       </form>
+
+      <section className="tarjeta perfil-form">
+        <h2>Registrar peso</h2>
+        {ultimoPeso ? (
+          <p className="perfil-meta-valores">
+            Último registro: <strong>{ultimoPeso.pesoKg} kg</strong> (
+            {new Date(ultimoPeso.fecha).toLocaleDateString('es-MX', { day: '2-digit', month: 'short', year: 'numeric' })})
+            {tendencia && tendencia.registros > 1 && (
+              <>
+                {' · '}
+                {tendencia.cambioKg > 0 ? '+' : ''}
+                {tendencia.cambioKg} kg en {tendencia.dias} días
+              </>
+            )}
+          </p>
+        ) : (
+          <p className="perfil-meta-nota">Todavía no tienes registros de peso.</p>
+        )}
+        <form onSubmit={manejarSubmitPeso} className="perfil-peso-form">
+          <div className="campo">
+            <label htmlFor="pesoRegistro">Peso hoy (kg)</label>
+            <input
+              id="pesoRegistro"
+              type="number"
+              inputMode="decimal"
+              min={30}
+              max={300}
+              step="0.1"
+              value={pesoNuevo}
+              onChange={(e) => setPesoNuevo(e.target.value)}
+              placeholder="88.0"
+            />
+          </div>
+          <button className="boton boton-primario" type="submit" disabled={registrandoPeso}>
+            {registrandoPeso ? 'Registrando…' : 'Registrar peso'}
+          </button>
+        </form>
+        {errorPeso && <p className="error-mensaje">{errorPeso}</p>}
+        {pesoGuardado && <p className="perfil-guardado">Peso registrado.</p>}
+      </section>
     </div>
   );
 }
