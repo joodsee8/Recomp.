@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react';
+import { createPortal } from 'react-dom';
 import type { Logro, PeriodoLogro } from '../../types/api';
 import * as logrosService from '../../services/logros.service';
 import { ApiError } from '../../services/apiClient';
@@ -43,6 +44,22 @@ export function LogrosVentana({ onCerrar }: Props) {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
+  // Salidas de la ventana: tecla Escape y bloqueo del scroll de fondo
+  // mientras está abierta. (Antes solo existía el botón X.)
+  useEffect(() => {
+    const alPulsarTecla = (evento: KeyboardEvent) => {
+      if (evento.key === 'Escape') onCerrar();
+    };
+    document.addEventListener('keydown', alPulsarTecla);
+    const desbordamientoPrevio = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
+    return () => {
+      document.removeEventListener('keydown', alPulsarTecla);
+      document.body.style.overflow = desbordamientoPrevio;
+    };
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
+
   async function manejarGenerar() {
     setGenerando(true);
     setError(null);
@@ -68,9 +85,22 @@ export function LogrosVentana({ onCerrar }: Props) {
     logros: activos.filter((l) => l.periodo === periodo)
   })).filter((grupo) => grupo.logros.length > 0);
 
-  return (
-    <div className="logros-overlay" role="dialog" aria-label="Logros">
-      <div className="logros-ventana">
+  // Portal a <body>: el overlay fixed ya no vive dentro del contenido con
+  // scroll del Dashboard. Antes, en Safari, el fixed quedaba anclado al
+  // contenedor con scroll y la ventana se desplazaba con la página: las
+  // barras del shell quedaban visibles sobre ella, el botón de cerrar se
+  // iba fuera de la pantalla y no había otra forma de salir (la barra
+  // inferior quedaba tapada por el overlay). Tocando fuera de la ventana
+  // también se cierra.
+  return createPortal(
+    <div
+      className="logros-overlay"
+      role="dialog"
+      aria-modal="true"
+      aria-label="Logros"
+      onClick={onCerrar}
+    >
+      <div className="logros-ventana" onClick={(e) => e.stopPropagation()}>
         <header className="logros-ventana-header">
           <h1>Logros</h1>
           <button className="logros-ventana-cerrar" onClick={onCerrar} aria-label="Cerrar">
@@ -122,6 +152,7 @@ export function LogrosVentana({ onCerrar }: Props) {
           </button>
         </footer>
       </div>
-    </div>
+    </div>,
+    document.body
   );
 }
