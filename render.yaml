@@ -1,6 +1,6 @@
 # Render Blueprint para la API de Recomp.
 # En el dashboard de Render: New > Blueprint > conecta este repo.
-# Render crea el servicio y pide las variables marcadas con `sync: false`.
+# Render crea el servicio ypide las variables marcadas con `sync: false`.
 services:
   - type: web
     name: recomp-api
