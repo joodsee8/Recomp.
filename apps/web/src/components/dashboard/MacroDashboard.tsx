@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useState } from 'react';
+import { Link } from 'react-router-dom';
 import type { ResumenDelDia } from '../../types/api';
 import * as macroLogsService from '../../services/macroLogs.service';
 import { MacroChartCard } from './MacroChartCard';
@@ -70,6 +71,18 @@ export function MacroDashboard() {
 
       {cargando && !resumen && <div className="estado-vacio">Cargando…</div>}
       {error && !resumen && <p className="error-mensaje">{error}</p>}
+      {resumen && resumen.metaOrigen === 'general' && (
+        <p className="dashboard-meta-nota">
+          Estás viendo la meta general ({resumen.meta.calorias} kcal).{' '}
+          <Link to="/perfil">Completa tu perfil</Link> para una meta calculada para ti.
+        </p>
+      )}
+      {resumen && resumen.metaOrigen === 'personal' && (
+        <p className="dashboard-meta-nota dashboard-meta-nota--personal">
+          Meta personal activa ({resumen.meta.calorias} kcal) ·{' '}
+          <Link to="/perfil">Editar perfil</Link>
+        </p>
+      )}
       {resumen && <MacroChartCard resumen={resumen} />}
 
       <ProgresoMuscularCard />

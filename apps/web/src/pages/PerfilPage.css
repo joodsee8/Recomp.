@@ -1,0 +1,49 @@
+.perfil-pagina {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+}
+
+.perfil-meta {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+.perfil-meta-titulo {
+  font-family: var(--font-display);
+  font-size: 1rem;
+  color: var(--color-moneda);
+}
+
+.perfil-meta-valores {
+  font-size: 1rem;
+  line-height: 1.5;
+}
+
+.perfil-meta-nota {
+  color: var(--color-text-muted);
+  font-size: 0.9rem;
+  line-height: 1.5;
+}
+
+.perfil-form {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+}
+
+.perfil-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--space-4);
+}
+
+.perfil-campo-ancho {
+  grid-column: 1 / -1;
+}
+
+.perfil-guardado {
+  color: var(--color-exito);
+  font-weight: 700;
+}

@@ -28,11 +28,34 @@ export interface Usuario {
   id: string;
   email: string;
   nombre: string;
+  perfil?: Perfil | null;
 }
 
 export interface RespuestaAuth {
   token: string;
   usuario: Usuario;
+}
+
+// ---------- Perfil / meta personal ----------
+
+export type Sexo = 'hombre' | 'mujer';
+export type NivelActividad = 'sedentario' | 'ligero' | 'moderado' | 'activo' | 'muy_activo';
+export type Objetivo = 'recomposicion' | 'bajar' | 'subir' | 'mantener';
+export type MetaOrigen = 'personal' | 'general';
+
+export interface Perfil {
+  pesoKg?: number;
+  alturaCm?: number;
+  edad?: number;
+  sexo?: Sexo;
+  nivelActividad?: NivelActividad;
+  objetivo?: Objetivo;
+}
+
+export interface RespuestaPerfil {
+  usuario: Usuario;
+  meta: Macros;
+  metaOrigen: MetaOrigen;
 }
 
 // ---------- Rutina / Ejercicio ----------
@@ -184,6 +207,8 @@ export interface ResumenDelDia {
   meta: Macros;
   restante: Macros;
   porcentajeCumplido: PorcentajeCumplido;
+  /** 'personal' si el día se calculó con el perfil del usuario, 'general' si usó la meta de dieta.json. */
+  metaOrigen?: MetaOrigen;
 }
 
 // ---------- Logros ----------

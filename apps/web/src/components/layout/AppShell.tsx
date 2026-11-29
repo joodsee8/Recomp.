@@ -8,7 +8,8 @@ import './AppShell.css';
 const ENLACES: { ruta: string; etiqueta: string; icono: NombreIcono }[] = [
   { ruta: '/dashboard', etiqueta: 'Dashboard', icono: 'panel' },
   { ruta: '/tracker', etiqueta: 'Tracker', icono: 'pesas' },
-  { ruta: '/historial', etiqueta: 'Historial', icono: 'reloj' }
+  { ruta: '/historial', etiqueta: 'Historial', icono: 'reloj' },
+  { ruta: '/perfil', etiqueta: 'Perfil', icono: 'usuario' }
 ];
 
 /**

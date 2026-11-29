@@ -7,6 +7,7 @@ import { RegisterPage } from './pages/RegisterPage';
 import { DashboardPage } from './pages/DashboardPage';
 import { TrackerPage } from './pages/TrackerPage';
 import { HistorialPage } from './pages/HistorialPage';
+import { PerfilPage } from './pages/PerfilPage';
 
 export function App() {
   return (
@@ -29,6 +30,7 @@ export function App() {
             <Route path="/dashboard" element={<DashboardPage />} />
             <Route path="/tracker" element={<TrackerPage />} />
             <Route path="/historial" element={<HistorialPage />} />
+            <Route path="/perfil" element={<PerfilPage />} />
           </Route>
 
           <Route path="*" element={<Navigate to="/" replace />} />

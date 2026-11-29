@@ -1,6 +1,6 @@
 import { PixelSprite } from './PixelSprite';
 
-export type NombreIcono = 'panel' | 'pesas' | 'reloj' | 'trofeo' | 'salir' | 'cerrar' | 'flecha-arriba';
+export type NombreIcono = 'panel' | 'pesas' | 'reloj' | 'trofeo' | 'salir' | 'cerrar' | 'flecha-arriba' | 'usuario';
 
 const ICONOS: Record<NombreIcono, string[]> = {
   panel: [
@@ -86,6 +86,20 @@ const ICONOS: Record<NombreIcono, string[]> = {
     '...###...',
     '...###...',
     '...###...'
+  ],
+  usuario: [
+    '...####...',
+    '..######..',
+    '.########.',
+    '.########.',
+    '.########.',
+    '..######..',
+    '...####...',
+    '....##....',
+    '..######..',
+    '.########.',
+    '##########',
+    '##########'
   ]
 };
 

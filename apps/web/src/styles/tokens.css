@@ -4,6 +4,9 @@
  * Sistema de diseño "Arcade de bolsillo". Pensado 100% para teléfono:
  * columna única, zonas de toque de al menos 48px y texto base de 16px.
  *
+ * (Las fuentes viven en fonts.css, autoalojadas: antes venían de Google
+ * Fonts con @import y sin internet la app caía a Courier.)
+ *
  * Concepto: gabinete de arcade de noche. Fondo índigo profundo, paneles con
  * borde grueso y botones que se hunden al tocarlos (el elemento memorable).
  * Todo lo demás se mantiene quieto y legible.
@@ -16,8 +19,6 @@
  * Tipografía: Pixelify Sans (títulos, números y botones: pixel, pero con
  * formas amables) + Nunito (texto corrido: redondeada, cómoda de leer).
  */
-
-@import url('https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&family=Pixelify+Sans:wght@400;500;600;700&display=swap');
 
 :root {
   color-scheme: dark;

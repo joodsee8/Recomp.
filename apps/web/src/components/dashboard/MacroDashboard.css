@@ -40,3 +40,22 @@
   outline: none;
   border-color: var(--color-moneda);
 }
+
+.dashboard-meta-nota {
+  background: var(--color-surface);
+  border: var(--borde) solid var(--color-border);
+  border-radius: var(--radius-md);
+  padding: var(--space-3) var(--space-4);
+  font-size: 0.9rem;
+  line-height: 1.5;
+  color: var(--color-text-muted);
+}
+
+.dashboard-meta-nota a {
+  color: var(--color-moneda);
+  font-weight: 700;
+}
+
+.dashboard-meta-nota--personal {
+  border-color: var(--color-exito);
+}
