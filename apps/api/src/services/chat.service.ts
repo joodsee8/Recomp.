@@ -1,5 +1,6 @@
 import { Alimento, IAlimento } from '../models/Alimento.model';
-import { generarJSON, generarTexto } from './gemini.service';
+import { generarJSON } from './gemini.service';
+import { redactarRespuestaLocal, type ResultadoAccionChat } from './chatRespuestas.service';
 import {
   obtenerResumenParaFecha,
   registrarAlimentoConsumido,
@@ -13,14 +14,19 @@ import { AppError } from '../utils/AppError';
 /**
  * chat.service.ts
  * ----------------
- * Patrón de DOS llamadas a Gemini, en vez de usar "function calling" nativo
- * del SDK (que cambia de forma entre versiones y no lo puedo probar sin
- * red): primero clasifica qué quiere el usuario en JSON estructurado,
- * después el backend ejecuta la acción real contra Mongo (reutilizando
- * macroLog.service.ts / workoutLog.service.ts, el mismo código que usa el
- * Dashboard y el Tracker), y recién ahí una segunda llamada a Gemini redacta
- * la respuesta final en base a los datos REALES del resultado — nunca
- * inventa números.
+ * UNA sola llamada a Gemini por mensaje, en vez de dos: Gemini solo
+ * clasifica qué quiere el usuario en JSON estructurado; el backend ejecuta
+ * la acción real contra Mongo (reutilizando macroLog.service.ts /
+ * workoutLog.service.ts, el mismo código que usa el Dashboard y el
+ * Tracker), y la respuesta final se redacta con plantillas en código a
+ * partir de los datos REALES del resultado — nunca se inventan números.
+ *
+ * Antes había una segunda llamada a Gemini para redactar la respuesta: la
+ * mitad del costo y la latencia por mensaje, a cambio de un tono un poco
+ * más "conversacional" en las confirmaciones. Las confirmaciones son
+ * mejores con plantilla (números exactos, mismo formato siempre); el tono
+ * de coach sigue vivo en la clasificación, que redacta directo las
+ * respuestas libres (saludos, preguntas generales).
  */
 
 interface MensajeHistorial {
@@ -98,18 +104,7 @@ ${historialTexto || '(sin mensajes previos)'}
 Responde solo con el JSON pedido.`;
 }
 
-interface ResultadoAccion {
-  tipo:
-    | 'alimento_registrado'
-    | 'alimento_no_encontrado'
-    | 'alimento_eliminado'
-    | 'sesion_eliminada'
-    | 'nada_que_eliminar'
-    | 'resumen_dia'
-    | 'busqueda_alimento'
-    | 'sin_accion';
-  datos: Record<string, unknown>;
-}
+type ResultadoAccion = ResultadoAccionChat;
 
 function escaparRegex(texto: string): string {
   return texto.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
@@ -216,28 +211,6 @@ async function ejecutarAccion(userId: string, intencion: IntencionClasificada): 
   return { tipo: 'sin_accion', datos: {} };
 }
 
-function construirPromptRespuestaFinal(mensajeUsuario: string, resultado: ResultadoAccion): string {
-  const datosJSON = JSON.stringify(resultado.datos);
-
-  return `Eres A.D.A.M., un coach de fitness/nutrición conversacional: tono directo y motivador, en español, respuestas breves (2-4 líneas), sin exceso de emojis.
-
-El usuario escribió: "${mensajeUsuario}"
-
-Ya se ejecutó la acción "${resultado.tipo}" y estos son los datos REALES del resultado — úsalos para responder con precisión, nunca inventes números que no estén acá:
-${datosJSON}
-
-Según el tipo de resultado:
-- "alimento_registrado": confirma qué se registró y cuánto le queda disponible hoy (usa "restante").
-- "alimento_no_encontrado": di que no lo encontraste en el catálogo, pide que lo describa distinto.
-- "alimento_eliminado": confirma qué se borró (nombre y cantidad) y cómo quedan los totales del día ahora ("restante"). Si "huboVariasCoincidencias" es true, aclara que borraste el registro más reciente que coincidía, por si no era el correcto.
-- "sesion_eliminada": confirma qué sesión se borró (nombreDia y fecha).
-- "nada_que_eliminar": explica por qué no se pudo borrar usando "motivo", tal cual, sin inventar otra razón.
-- "resumen_dia": resume cómo va de calorías y proteína hoy.
-- "busqueda_alimento": si hay candidatos, da los macros que pidió; si no, dile que no está en el catálogo.
-
-Responde SOLO con el texto final para el usuario, sin JSON, sin comillas envolventes.`;
-}
-
 export interface RespuestaChat {
   mensaje: string;
 }
@@ -257,7 +230,5 @@ export async function responderMensaje(
   }
 
   const resultado = await ejecutarAccion(userId, intencion);
-  const textoFinal = await generarTexto(construirPromptRespuestaFinal(mensaje, resultado));
-
-  return { mensaje: textoFinal.trim() };
+  return { mensaje: redactarRespuestaLocal(resultado) };
 }

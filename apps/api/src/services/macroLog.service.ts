@@ -2,7 +2,7 @@ import { MacroLog } from '../models/MacroLog.model';
 import { Alimento } from '../models/Alimento.model';
 import { AppError } from '../utils/AppError';
 import { escalarMacrosPorGramos, sumarMacros, restarMacros, MACROS_EN_CERO, IMacrosBase } from '../utils/macros';
-import { obtenerMetaCaloricaVigente } from './macroCalculator.service';
+import { obtenerMetaParaUsuario } from './perfilMacros.service';
 
 /**
  * macroLog.service.ts
@@ -51,12 +51,15 @@ export async function obtenerResumenParaFecha(userId: string, fecha: Date) {
   const registroDelDia = await MacroLog.findOne({ userId, fecha });
 
   if (!registroDelDia) {
-    const metaVigente = await obtenerMetaCaloricaVigente();
-    return { alimentosConsumidos: [], ...calcularResumen(metaVigente, MACROS_EN_CERO) };
+    // Sin registro aún: la meta es la vigente para este usuario (personal si
+    // tiene perfil completo, si no la general). Todavía no se congela nada.
+    const { meta, metaOrigen } = await obtenerMetaParaUsuario(userId);
+    return { alimentosConsumidos: [], metaOrigen, ...calcularResumen(meta, MACROS_EN_CERO) };
   }
 
   return {
     alimentosConsumidos: registroDelDia.alimentosConsumidos,
+    metaOrigen: registroDelDia.metaOrigenDelDia ?? 'general',
     ...calcularResumen(registroDelDia.metaDelDia, registroDelDia.totalesConsumidos)
   };
 }
@@ -82,11 +85,14 @@ export async function registrarAlimentoConsumido(
   let registroDelDia = await MacroLog.findOne({ userId, fecha });
 
   if (!registroDelDia) {
-    const metaVigente = await obtenerMetaCaloricaVigente();
+    // La meta se congela en el día (metaDelDia + su origen): cambiar el
+    // perfil después no reescribe lo ya registrado.
+    const { meta, metaOrigen } = await obtenerMetaParaUsuario(userId);
     registroDelDia = await MacroLog.create({
       userId,
       fecha,
-      metaDelDia: metaVigente,
+      metaDelDia: meta,
+      metaOrigenDelDia: metaOrigen,
       alimentosConsumidos: [],
       totalesConsumidos: MACROS_EN_CERO
     });
@@ -108,6 +114,7 @@ export async function registrarAlimentoConsumido(
   return {
     alimentoRegistrado: { nombre: alimento.nombre, cantidadG, macros: macrosDelItem },
     alimentosConsumidos: registroDelDia.alimentosConsumidos,
+    metaOrigen: registroDelDia.metaOrigenDelDia ?? 'general',
     ...calcularResumen(registroDelDia.metaDelDia, registroDelDia.totalesConsumidos)
   };
 }
@@ -132,6 +139,7 @@ export async function eliminarAlimentoConsumidoPorId(userId: string, fecha: Date
 
   return {
     alimentosConsumidos: registroDelDia.alimentosConsumidos,
+    metaOrigen: registroDelDia.metaOrigenDelDia ?? 'general',
     ...calcularResumen(registroDelDia.metaDelDia, registroDelDia.totalesConsumidos)
   };
 }
@@ -187,6 +195,7 @@ export async function eliminarAlimentoPorDescripcion(userId: string, fecha: Date
   return {
     alimentoEliminado: { nombre: nombreEliminado, cantidadG: cantidadEliminada },
     huboVariasCoincidencias: coincidencias.length > 1,
+    metaOrigen: registroDelDia.metaOrigenDelDia ?? 'general',
     ...calcularResumen(registroDelDia.metaDelDia, registroDelDia.totalesConsumidos)
   };
 }

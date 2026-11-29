@@ -33,6 +33,8 @@ export interface IMacroLog extends Document {
   userId: Types.ObjectId;
   fecha: Date;
   metaDelDia: IMacros;
+  /** De dónde salió metaDelDia: 'personal' (perfil completo) o 'general' (fallback dieta.json). */
+  metaOrigenDelDia?: 'personal' | 'general';
   alimentosConsumidos: Types.DocumentArray<IAlimentoConsumido>;
   totalesConsumidos: IMacros;
   createdAt: Date;
@@ -67,6 +69,7 @@ const MacroLogSchema = new Schema<IMacroLog>(
     userId: { type: Schema.Types.ObjectId, ref: 'User', required: true, index: true },
     fecha: { type: Date, required: true },
     metaDelDia: { type: MacrosSchema, required: true },
+    metaOrigenDelDia: { type: String, enum: ['personal', 'general'], default: 'general' },
     alimentosConsumidos: { type: [AlimentoConsumidoSchema], default: [] },
     totalesConsumidos: {
       type: MacrosSchema,

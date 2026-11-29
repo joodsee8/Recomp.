@@ -5,8 +5,20 @@ import { User } from '../models/User.model';
 import { env } from '../config/env';
 import { AppError } from '../utils/AppError';
 import { asyncHandler } from '../utils/asyncHandler';
+import {
+  calcularMeta,
+  normalizarPerfil,
+  obtenerMetaParaUsuario,
+  perfilCompleto,
+  validarCamposPerfil
+} from '../services/perfilMacros.service';
+import { obtenerMetaCaloricaVigente } from '../services/macroCalculator.service';
 
 const SALT_ROUNDS = 10;
+
+// El mismo patrón que valida el modelo User: antes, un email sin forma
+// llegaba hasta Mongoose y el error salía como 500 en vez de 400.
+const EMAIL_REGEX = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
 function generarToken(userId: string): string {
   const opciones: SignOptions = { expiresIn: env.jwtExpiresIn as SignOptions['expiresIn'] };
@@ -19,11 +31,14 @@ export const registrar = asyncHandler(async (req: Request, res: Response) => {
   if (!email || !password || !nombre) {
     throw new AppError(400, 'email, password y nombre son requeridos');
   }
+  const emailNormalizado = email.toLowerCase().trim();
+  if (!EMAIL_REGEX.test(emailNormalizado)) {
+    throw new AppError(400, 'Email inválido');
+  }
   if (password.length < 8) {
     throw new AppError(400, 'La contraseña debe tener al menos 8 caracteres');
   }
 
-  const emailNormalizado = email.toLowerCase().trim();
   const existente = await User.findOne({ email: emailNormalizado });
   if (existente) {
     throw new AppError(409, 'Ya existe una cuenta con ese email');
@@ -44,6 +59,9 @@ export const iniciarSesion = asyncHandler(async (req: Request, res: Response) =>
 
   if (!email || !password) {
     throw new AppError(400, 'email y password son requeridos');
+  }
+  if (!EMAIL_REGEX.test(email.toLowerCase().trim())) {
+    throw new AppError(400, 'Email inválido');
   }
 
   const usuario = await User.findOne({ email: email.toLowerCase().trim() }).select('+passwordHash');
@@ -68,5 +86,48 @@ export const obtenerPerfil = asyncHandler(async (req: Request, res: Response) =>
   if (!usuario) {
     throw new AppError(404, 'Usuario no encontrado');
   }
-  res.json({ usuario: { id: usuario.id, email: usuario.email, nombre: usuario.nombre } });
+  // La meta se calcula acá desde el usuario ya cargado (sin otra query):
+  // personal si el perfil está completo, si no la general de dieta.json.
+  const perfil = usuario.perfil;
+  if (perfilCompleto(perfil)) {
+    res.json({
+      usuario: { id: usuario.id, email: usuario.email, nombre: usuario.nombre, perfil: perfil ?? null },
+      meta: calcularMeta(perfil),
+      metaOrigen: 'personal' as const
+    });
+    return;
+  }
+  res.json({
+    usuario: { id: usuario.id, email: usuario.email, nombre: usuario.nombre, perfil: perfil ?? null },
+    meta: await obtenerMetaCaloricaVigente(),
+    metaOrigen: 'general' as const
+  });
+});
+
+/**
+ * PUT /api/auth/perfil — guarda (o completa) el perfil. Acepta cambios
+ * parciales: solo se validan los campos enviados, y el perfil puede quedar
+ * incompleto (la meta sigue siendo la general hasta completarlo).
+ */
+export const actualizarPerfil = asyncHandler(async (req: Request, res: Response) => {
+  const usuario = await User.findById(req.userId);
+  if (!usuario) {
+    throw new AppError(404, 'Usuario no encontrado');
+  }
+
+  const body = (req.body ?? {}) as Record<string, unknown>;
+  const errores = validarCamposPerfil(body);
+  if (errores.length > 0) {
+    throw new AppError(400, errores.join('; '));
+  }
+
+  usuario.perfil = { ...(usuario.perfil ?? {}), ...normalizarPerfil(body) };
+  await usuario.save();
+
+  const { meta, metaOrigen } = await obtenerMetaParaUsuario(usuario.id);
+  res.json({
+    usuario: { id: usuario.id, email: usuario.email, nombre: usuario.nombre, perfil: usuario.perfil ?? null },
+    meta,
+    metaOrigen
+  });
 });
