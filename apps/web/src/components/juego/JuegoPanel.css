@@ -1,0 +1,132 @@
+.juego-panel {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+.juego-encabezado {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+}
+
+.juego-nivel {
+  display: flex;
+  align-items: baseline;
+  gap: var(--space-2);
+}
+
+.juego-nivel-numero {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 1.4rem;
+  color: var(--color-moneda);
+}
+
+.juego-titulo {
+  font-weight: 700;
+  color: var(--color-text);
+}
+
+.juego-racha {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 1.1rem;
+  color: var(--color-text);
+}
+
+.juego-escudos {
+  margin-left: var(--space-2);
+  font-size: 0.95rem;
+  color: var(--color-text-muted);
+}
+
+.juego-barra {
+  height: 16px;
+  background: var(--color-pantalla);
+  border: var(--borde) solid var(--color-contorno);
+  border-radius: 8px;
+  overflow: hidden;
+}
+
+.juego-barra-relleno {
+  height: 100%;
+  background: var(--color-moneda);
+  transition: width 0.6s ease;
+}
+
+.juego-barra-relleno--jefe {
+  background: var(--color-proteina);
+}
+
+.juego-xp-texto {
+  margin: 0;
+  font-size: 0.85rem;
+  color: var(--color-text-muted);
+}
+
+.juego-subtitulo {
+  margin: var(--space-2) 0 0;
+  font-family: var(--font-display);
+  font-size: 1rem;
+  color: var(--color-text);
+}
+
+.juego-misiones {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+}
+
+.juego-mision {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  padding: var(--space-2) var(--space-3);
+  background: var(--color-pantalla);
+  border: 2px solid var(--color-border);
+  border-radius: 8px;
+  color: var(--color-text);
+}
+
+.juego-mision--lista {
+  border-color: var(--color-moneda);
+  color: var(--color-text-muted);
+}
+
+.juego-mision-check {
+  font-weight: 700;
+  color: var(--color-moneda);
+}
+
+.juego-mision-etiqueta {
+  flex: 1;
+  min-width: 0;
+}
+
+.juego-mision-progreso {
+  font-size: 0.85rem;
+  color: var(--color-text-muted);
+  white-space: nowrap;
+}
+
+.juego-caja {
+  align-self: stretch;
+  font-family: var(--font-display);
+  font-weight: 700;
+  animation: juego-caja-pulso 1.2s ease-in-out infinite;
+}
+
+@keyframes juego-caja-pulso {
+  0%,
+  100% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.03);
+  }
+}

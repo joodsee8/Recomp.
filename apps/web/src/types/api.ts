@@ -312,3 +312,59 @@ export interface RespuestaChat {
   mensaje: string;
 }
 
+
+// ---------- Juego ----------
+
+export interface MisionJuego {
+  id: string;
+  etiqueta: string;
+  meta: number;
+  progreso: number;
+  xp: number;
+  completada: boolean;
+}
+
+export interface EventoXp {
+  clave: string;
+  xp: number;
+  etiqueta: string;
+}
+
+export interface JefeJuego {
+  nombre: string;
+  vidaTotal: number;
+  vidaRestante: number;
+  porcentajeDanio: number;
+  derrotado: boolean;
+  xpRecompensa: number;
+  entrenamientos: number;
+  seriesSemana: number;
+}
+
+export interface EstadoJuego {
+  xpTotal: number;
+  nivel: number;
+  titulo: string;
+  titulos: string[];
+  xpEnNivel: number;
+  xpSiguienteNivel: number;
+  porcentajeNivel: number;
+  racha: number;
+  escudosDisponibles: number;
+  misiones: MisionJuego[];
+  jefe: JefeJuego;
+  cajaDisponible: boolean;
+  eventosNuevos: EventoXp[];
+  subioDeNivel: boolean;
+}
+
+export interface PremioCaja {
+  tipo: 'xp' | 'titulo' | 'escudo';
+  xp: number;
+  etiqueta: string;
+  titulo?: string;
+}
+
+export interface RespuestaCaja extends EstadoJuego {
+  premioCaja: PremioCaja;
+}

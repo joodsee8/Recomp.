@@ -12,6 +12,7 @@ import dietaRoutes from './dieta.routes';
 import pesoRoutes from './peso.routes';
 import aguaRoutes from './agua.routes';
 import historialRoutes from './historial.routes';
+import juegoRoutes from './juego.routes';
 
 const router = Router();
 
@@ -28,5 +29,6 @@ router.use('/dieta', dietaRoutes);
 router.use('/peso', pesoRoutes);
 router.use('/agua', aguaRoutes);
 router.use('/historial', historialRoutes);
+router.use('/juego', juegoRoutes);
 
 export default router;

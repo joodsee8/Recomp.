@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react';
 import type { AguaHoy } from '../../types/api';
 import * as aguaService from '../../services/agua.service';
+import { useJuego } from '../../context/JuegoContext';
 import './AguaWidget.css';
 
 export function AguaWidget() {
@@ -8,6 +9,7 @@ export function AguaWidget() {
   const [cargando, setCargando] = useState(true);
   const [sumando, setSumando] = useState(false);
   const [error, setError] = useState<string | null>(null);
+  const { sincronizar } = useJuego();
 
   useEffect(() => {
     aguaService
@@ -22,6 +24,7 @@ export function AguaWidget() {
     setError(null);
     try {
       setAgua(await aguaService.sumarAgua(ml));
+      void sincronizar();
     } catch (e) {
       setError(e instanceof Error ? e.message : 'No se pudo registrar el agua');
     } finally {

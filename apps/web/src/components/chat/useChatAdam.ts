@@ -2,6 +2,7 @@ import { useCallback, useState } from 'react';
 import type { Mensaje } from './MensajeBurbuja';
 import * as chatService from '../../services/chat.service';
 import { ApiError } from '../../services/apiClient';
+import { useJuego } from '../../context/JuegoContext';
 
 function horaActual(): string {
   return new Date().toLocaleTimeString('es-MX', { hour: '2-digit', minute: '2-digit' });
@@ -27,6 +28,7 @@ const MAXIMO_HISTORIAL_ENVIADO = 8;
 export function useChatAdam() {
   const [mensajes, setMensajes] = useState<Mensaje[]>(() => [crearMensajeBienvenida()]);
   const [escribiendo, setEscribiendo] = useState(false);
+  const { sincronizar } = useJuego();
 
   const enviarMensaje = useCallback(
     async (texto: string) => {
@@ -41,6 +43,7 @@ export function useChatAdam() {
       try {
         const { mensaje: respuesta } = await chatService.enviarMensaje(texto, historialParaAPI);
         setMensajes((prev) => [...prev, { id: crypto.randomUUID(), autor: 'ia', texto: respuesta, hora: horaActual() }]);
+        void sincronizar();
       } catch (e) {
         const esFaltaDeAPIKey = e instanceof ApiError && e.statusCode === 503;
         const textoError = esFaltaDeAPIKey
@@ -51,7 +54,7 @@ export function useChatAdam() {
         setEscribiendo(false);
       }
     },
-    [mensajes]
+    [mensajes, sincronizar]
   );
 
   return { mensajes, escribiendo, enviarMensaje };

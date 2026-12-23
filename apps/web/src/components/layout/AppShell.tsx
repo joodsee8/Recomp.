@@ -2,6 +2,7 @@ import { useEffect, useRef } from 'react';
 import { NavLink, Outlet, useLocation } from 'react-router-dom';
 import { useAuth } from '../../context/AuthContext';
 import { ChatFlotante } from '../chat/ChatFlotante';
+import { JuegoProvider, useJuego } from '../../context/JuegoContext';
 import { PixelIcon, type NombreIcono } from '../ui/PixelIcon';
 import './AppShell.css';
 
@@ -18,6 +19,20 @@ const ENLACES: { ruta: string; etiqueta: string; icono: NombreIcono }[] = [
  * dibujan en <Outlet />, y la barra, el HUD y el chat de A.D.A.M. se quedan
  * montados al cambiar de pestaña.
  */
+function HudJuego() {
+  const { estado } = useJuego();
+  if (!estado) return null;
+  return (
+    <span className="shell-juego" title={`${estado.titulo} · racha ${estado.racha}`}>
+      <span className="shell-juego-nivel">Nv {estado.nivel}</span>
+      <span className="shell-juego-barra">
+        <span className="shell-juego-relleno" style={{ width: `${estado.porcentajeNivel}%` }} />
+      </span>
+      <span>🔥{estado.racha}</span>
+    </span>
+  );
+}
+
 export function AppShell() {
   const { usuario, cerrarSesion } = useAuth();
   const { pathname } = useLocation();
@@ -29,11 +44,13 @@ export function AppShell() {
   }, [pathname]);
 
   return (
+    <JuegoProvider>
     <div className="shell">
       <header className="shell-hud">
         <span className="shell-marca">
           RECOMP<span className="shell-marca-punto">.</span>
         </span>
+        <HudJuego />
         <span className="shell-jugador">
           <span className="shell-jugador-etiqueta">P1</span>
           <span className="shell-jugador-nombre">{usuario?.nombre}</span>
@@ -62,5 +79,6 @@ export function AppShell() {
 
       <ChatFlotante />
     </div>
+    </JuegoProvider>
   );
 }

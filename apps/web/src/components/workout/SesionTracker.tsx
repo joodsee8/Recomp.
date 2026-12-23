@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import type { DiaDeRutinaResuelto, EjercicioRegistrado } from '../../types/api';
 import * as workoutLogsService from '../../services/workoutLogs.service';
+import { useJuego } from '../../context/JuegoContext';
 import type { EstadoEjercicio, FaseSesion } from './tiposSesion';
 import { FaseCalentamiento } from './FaseCalentamiento';
 import { FaseInicioEjercicio } from './FaseInicioEjercicio';
@@ -60,6 +61,7 @@ export function SesionTracker({ dia, onSesionGuardada, onCambiarDia }: Props) {
   const [fase, setFase] = useState<FaseSesion>({ tipo: 'calentamiento' });
   const [ejercicios, setEjercicios] = useState<EstadoEjercicio[]>(() => construirEstadoInicial(dia));
   const [error, setError] = useState<string | null>(null);
+  const { sincronizar } = useJuego();
 
   async function guardarSesion(ejerciciosFinales: EstadoEjercicio[]) {
     setFase({ tipo: 'guardando' });
@@ -96,6 +98,7 @@ export function SesionTracker({ dia, onSesionGuardada, onCambiarDia }: Props) {
         }))
       );
       setFase({ tipo: 'resumen' });
+      void sincronizar();
       onSesionGuardada();
     } catch (e) {
       setError(e instanceof Error ? e.message : 'No se pudo guardar la sesión');

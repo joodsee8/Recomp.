@@ -138,3 +138,34 @@
   border-color: var(--color-contorno);
   box-shadow: inset 0 -4px 0 rgba(0, 0, 0, 0.22);
 }
+
+.shell-juego {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 0.9rem;
+  color: var(--color-text);
+  white-space: nowrap;
+}
+
+.shell-juego-nivel {
+  color: var(--color-moneda);
+}
+
+.shell-juego-barra {
+  width: 56px;
+  height: 10px;
+  background: var(--color-pantalla);
+  border: 2px solid var(--color-contorno);
+  border-radius: 6px;
+  overflow: hidden;
+}
+
+.shell-juego-relleno {
+  display: block;
+  height: 100%;
+  background: var(--color-moneda);
+  transition: width 0.6s ease;
+}

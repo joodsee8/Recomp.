@@ -1,4 +1,4 @@
-import { useEffect, useState, type FormEvent } from 'react';
+import { useEffect, useRef, useState, type ChangeEvent, type FormEvent } from 'react';
 import type { ComidaPlan, ComidaResumen, DiaPlan, ItemCompra, TipoComida } from '../types/api';
 import * as dietaService from '../services/dieta.service';
 import * as comidasService from '../services/comidas.service';
@@ -39,6 +39,59 @@ function normalizarPlan(dias?: DiaPlan[]): DiaPlan[] {
   return base;
 }
 
+const TIPOS_VALIDOS: TipoComida[] = ['desayuno', 'comida', 'cena', 'snack'];
+
+/**
+ * Valida un JSON con la forma de `plan-recomp.json`: `{ dias: DiaPlan[] }`.
+ * Devuelve el plan normalizado o lanza un Error legible. No guarda nada:
+ * el plan importado solo se muestra en pantalla hasta pulsar Guardar plan.
+ */
+function validarPlanImportado(datos: unknown): DiaPlan[] {
+  if (typeof datos !== 'object' || datos === null || !Array.isArray((datos as { dias?: unknown }).dias)) {
+    throw new Error('El archivo debe ser un JSON con un arreglo "dias" (como plan-recomp.json).');
+  }
+  const dias = (datos as { dias: unknown[] }).dias;
+  if (dias.length !== 7) throw new Error(`El plan debe traer 7 días, trae ${dias.length}.`);
+  const vistos = new Set<number>();
+  const plan: DiaPlan[] = [];
+  for (const entrada of dias) {
+    if (typeof entrada !== 'object' || entrada === null) throw new Error('Cada día debe ser un objeto con "dia" y "comidas".');
+    const { dia, comidas } = entrada as { dia?: unknown; comidas?: unknown };
+    if (typeof dia !== 'number' || !Number.isInteger(dia) || dia < 0 || dia > 6) {
+      throw new Error('Cada día debe tener "dia" entre 0 (lunes) y 6 (domingo).');
+    }
+    if (vistos.has(dia)) throw new Error(`El día ${dia} viene repetido.`);
+    vistos.add(dia);
+    if (!Array.isArray(comidas)) throw new Error(`El día ${dia} debe traer un arreglo "comidas".`);
+    const comidasValidas: ComidaPlan[] = comidas.map((comida) => {
+      if (typeof comida !== 'object' || comida === null) throw new Error(`Una comida del día ${dia} no es un objeto válido.`);
+      const { tipo, nombreLibre, alimentoId, comidaId, cantidadG, porciones } = comida as {
+        tipo?: unknown;
+        nombreLibre?: unknown;
+        alimentoId?: unknown;
+        comidaId?: unknown;
+        cantidadG?: unknown;
+        porciones?: unknown;
+      };
+      if (typeof tipo !== 'string' || !TIPOS_VALIDOS.includes(tipo as TipoComida)) {
+        throw new Error(`Una comida del día ${dia} tiene un "tipo" inválido (debe ser desayuno, comida, cena o snack).`);
+      }
+      const item: ComidaPlan = { tipo: tipo as TipoComida };
+      if (typeof nombreLibre === 'string' && nombreLibre.trim()) item.nombreLibre = nombreLibre.trim();
+      if (typeof alimentoId === 'string' && alimentoId.trim()) item.alimentoId = alimentoId;
+      if (typeof comidaId === 'string' && comidaId.trim()) item.comidaId = comidaId;
+      if (typeof cantidadG === 'number' && cantidadG > 0) item.cantidadG = cantidadG;
+      if (typeof porciones === 'number' && porciones > 0) item.porciones = porciones;
+      if (!item.nombreLibre && !item.alimentoId && !item.comidaId) {
+        throw new Error(`Una comida del día ${dia} no trae nombreLibre ni alimentoId ni comidaId.`);
+      }
+      return item;
+    });
+    plan.push({ dia, comidas: comidasValidas });
+  }
+  return normalizarPlan(plan);
+}
+
 function etiquetaComida(item: ComidaPlan): string {
   return item.nombreLibre ?? item.alimentoId ?? item.comidaId ?? 'Comida';
 }
@@ -58,6 +111,8 @@ export function DietaPage() {
   const [sugiriendo, setSugiriendo] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [mensaje, setMensaje] = useState<string | null>(null);
+  const [importando, setImportando] = useState(false);
+  const inputImportarRef = useRef<HTMLInputElement>(null);
 
   const [tipoNuevo, setTipoNuevo] = useState<TipoComida>('desayuno');
   const [fuenteNueva, setFuenteNueva] = useState<'alimento' | 'comida'>('alimento');
@@ -149,6 +204,30 @@ export function DietaPage() {
       setError(e instanceof Error ? e.message : 'No se pudo sugerir un plan');
     } finally {
       setSugiriendo(false);
+    }
+  }
+
+  async function manejarImportar(evento: ChangeEvent<HTMLInputElement>) {
+    const archivo = evento.target.files?.[0];
+    // Permite volver a elegir el mismo archivo después de un error.
+    evento.target.value = '';
+    if (!archivo) return;
+    setImportando(true);
+    setError(null);
+    setMensaje(null);
+    try {
+      const texto = await archivo.text();
+      const datos: unknown = JSON.parse(texto);
+      const planImportado = validarPlanImportado(datos);
+      setPlan(planImportado);
+      setDiaSeleccionado(diaDeHoy());
+      setMensaje(
+        `Plan importado de ${archivo.name}. Revísalo y pulsa "Guardar plan" para que quede en tu cuenta.`
+      );
+    } catch (e) {
+      setError(e instanceof Error ? e.message : 'No se pudo importar el archivo');
+    } finally {
+      setImportando(false);
     }
   }
 
@@ -348,6 +427,22 @@ export function DietaPage() {
             <button className="boton" onClick={manejarSugerir} disabled={sugiriendo}>
               {sugiriendo ? 'Sugiriendo…' : 'Sugerir plan'}
             </button>
+            <button
+              className="boton"
+              type="button"
+              onClick={() => inputImportarRef.current?.click()}
+              disabled={importando}
+            >
+              {importando ? 'Importando…' : 'Importar JSON'}
+            </button>
+            <input
+              ref={inputImportarRef}
+              type="file"
+              accept=".json,application/json"
+              hidden
+              aria-label="Importar plan semanal desde un archivo JSON"
+              onChange={manejarImportar}
+            />
           </div>
         </>
       )}

@@ -2,6 +2,7 @@ import { useEffect, useState, type FormEvent } from 'react';
 import type { Macros, NivelActividad, Objetivo, Perfil, PesoRegistro, Sexo, TendenciaPeso } from '../types/api';
 import * as perfilService from '../services/perfil.service';
 import * as pesoService from '../services/peso.service';
+import { useJuego } from '../context/JuegoContext';
 import './PerfilPage.css';
 
 const NIVELES_ACTIVIDAD: { valor: NivelActividad; etiqueta: string }[] = [
@@ -34,6 +35,7 @@ function numeroOUndefined(valor: string): number | undefined {
  * cuál estás usando y te deja completarlo.
  */
 export function PerfilPage() {
+  const { sincronizar: sincronizarJuego } = useJuego();
   const [perfil, setPerfil] = useState<Perfil>({});
   const [meta, setMeta] = useState<Macros | null>(null);
   const [metaOrigen, setMetaOrigen] = useState<'personal' | 'general'>('general');
@@ -102,6 +104,7 @@ export function PerfilPage() {
     setRegistrandoPeso(true);
     try {
       const { registro } = await pesoService.registrarPeso(peso);
+      void sincronizarJuego();
       setUltimoPeso(registro);
       setPesoNuevo('');
       setPesoGuardado(true);
