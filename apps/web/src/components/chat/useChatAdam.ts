@@ -3,6 +3,7 @@ import type { Mensaje } from './MensajeBurbuja';
 import * as chatService from '../../services/chat.service';
 import { ApiError } from '../../services/apiClient';
 import { useJuego } from '../../context/JuegoContext';
+import type { AccionOpcionChat, OpcionChat } from '../../types/api';
 
 function horaActual(): string {
   return new Date().toLocaleTimeString('es-MX', { hour: '2-digit', minute: '2-digit' });
@@ -13,7 +14,11 @@ function crearMensajeBienvenida(): Mensaje {
     id: 'bienvenida',
     autor: 'ia',
     texto: 'Hola 👋 Soy A.D.A.M., tu coach. Cuéntame qué comiste, cómo te fue en el entreno, o pregúntame cómo vas hoy.',
-    hora: horaActual()
+    hora: horaActual(),
+    opciones: [
+      { etiqueta: '¿Cómo voy hoy?', texto: '¿Cómo voy hoy?' },
+      { etiqueta: 'Registrar comida', texto: 'Quiero registrar comida' }
+    ]
   };
 }
 
@@ -31,7 +36,7 @@ export function useChatAdam() {
   const { sincronizar } = useJuego();
 
   const enviarMensaje = useCallback(
-    async (texto: string) => {
+    async (texto: string, accion?: AccionOpcionChat) => {
       const mensajeUsuario: Mensaje = { id: crypto.randomUUID(), autor: 'usuario', texto, hora: horaActual() };
       const historialParaAPI = [...mensajes, mensajeUsuario]
         .slice(-MAXIMO_HISTORIAL_ENVIADO)
@@ -41,8 +46,8 @@ export function useChatAdam() {
       setEscribiendo(true);
 
       try {
-        const { mensaje: respuesta } = await chatService.enviarMensaje(texto, historialParaAPI);
-        setMensajes((prev) => [...prev, { id: crypto.randomUUID(), autor: 'ia', texto: respuesta, hora: horaActual() }]);
+        const { mensaje: respuesta, opciones } = await chatService.enviarMensaje(texto, historialParaAPI, accion);
+        setMensajes((prev) => [...prev, { id: crypto.randomUUID(), autor: 'ia', texto: respuesta, hora: horaActual(), opciones }]);
         void sincronizar();
       } catch (e) {
         const esFaltaDeAPIKey = e instanceof ApiError && e.statusCode === 503;
@@ -57,5 +62,13 @@ export function useChatAdam() {
     [mensajes, sincronizar]
   );
 
-  return { mensajes, escribiendo, enviarMensaje };
+  const elegirOpcion = useCallback(
+    (mensajeId: string, opcion: OpcionChat) => {
+      setMensajes((prev) => prev.map((m) => (m.id === mensajeId ? { ...m, opcionesUsadas: true } : m)));
+      void enviarMensaje(opcion.texto, opcion.accion);
+    },
+    [enviarMensaje]
+  );
+
+  return { mensajes, escribiendo, enviarMensaje, elegirOpcion };
 }

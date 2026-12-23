@@ -72,3 +72,48 @@ test('nada_que_eliminar: usa el motivo tal cual', () => {
   });
   assert.match(mensaje, /No pude borrarlo: No hay nada registrado ese día para eliminar/);
 });
+
+import { construirOpcionesCantidad } from './chatRespuestas.service';
+
+test('opciones de cantidad: piezas convierten a gramos con la porción común', () => {
+  const opciones = construirOpcionesCantidad({
+    alimentoId: 'taco_pastor',
+    nombre: 'Taco al pastor',
+    porcionComunG: 90,
+    porcionComunNombre: '1 taco'
+  });
+  assert.equal(opciones.length, 4);
+  assert.equal(opciones[0].etiqueta, '1 taco (90 g)');
+  assert.deepEqual(opciones[0].accion, {
+    tipo: 'registrar_alimento',
+    alimentoId: 'taco_pastor',
+    cantidadG: 90,
+    etiquetaCantidad: '1 taco'
+  });
+  assert.equal(opciones[1].etiqueta, '2 × 1 taco (180 g)');
+  assert.equal(opciones[1].accion?.tipo === 'registrar_alimento' && opciones[1].accion.cantidadG, 180);
+  assert.equal(opciones[2].etiqueta, '100 g');
+  assert.equal(opciones[3].etiqueta, 'Otra cantidad');
+  assert.equal(opciones[3].accion, undefined);
+});
+
+test('opciones de cantidad: sin porción común solo gramos', () => {
+  const opciones = construirOpcionesCantidad({ alimentoId: 'x', nombre: 'X' });
+  assert.deepEqual(opciones.map((o) => o.etiqueta), ['100 g', 'Otra cantidad']);
+});
+
+test('alimento_registrado: muestra la etiqueta de piezas y los gramos', () => {
+  const mensaje = redactarRespuestaLocal({
+    tipo: 'alimento_registrado',
+    datos: {
+      ...RESUMEN_BASE,
+      alimentoRegistrado: {
+        nombre: 'Chilaquiles verdes con huevo',
+        cantidadG: 350,
+        etiquetaCantidad: '1 plato',
+        macros: { calorias: 454, proteinaG: 16, carbohidratosG: 48, grasasG: 22, fibraG: 5 }
+      }
+    }
+  });
+  assert.match(mensaje, /1 plato \(350 g\) de Chilaquiles/);
+});

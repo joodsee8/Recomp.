@@ -42,7 +42,7 @@ export const listarAlimentos = asyncHandler(async (req: Request, res: Response) 
   // orden ya era alfabético (no por relevancia del índice de texto).
   if (q) filtro.nombre = { $regex: escaparRegex(q), $options: 'i' };
 
-  const alimentos = await Alimento.find(filtro).sort({ nombre: 1 }).limit(100);
+  const alimentos = await Alimento.find(filtro).sort({ nombre: 1 }).limit(300);
 
   res.json({ alimentos });
 });

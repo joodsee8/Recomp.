@@ -308,8 +308,19 @@ export interface MensajeChatBody {
   texto: string;
 }
 
+export type AccionOpcionChat =
+  | { tipo: 'registrar_alimento'; alimentoId: string; cantidadG: number; etiquetaCantidad?: string }
+  | { tipo: 'preguntar_cantidad'; alimentoId: string };
+
+export interface OpcionChat {
+  etiqueta: string;
+  texto: string;
+  accion?: AccionOpcionChat;
+}
+
 export interface RespuestaChat {
   mensaje: string;
+  opciones?: OpcionChat[];
 }
 
 

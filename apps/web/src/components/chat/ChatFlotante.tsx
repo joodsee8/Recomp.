@@ -13,7 +13,7 @@ import './ChatFlotante.css';
  * todas las pantallas y la conversación no se pierde al cambiar de pestaña.
  */
 export function ChatFlotante() {
-  const { mensajes, escribiendo, enviarMensaje } = useChatAdam();
+  const { mensajes, escribiendo, enviarMensaje, elegirOpcion } = useChatAdam();
   const [abierto, setAbierto] = useState(false);
   const [vistos, setVistos] = useState(mensajes.length);
   const capaRef = useRef<HTMLDivElement>(null);
@@ -101,7 +101,7 @@ export function ChatFlotante() {
             </button>
           </header>
 
-          <ChatWindow mensajes={mensajes} escribiendo={escribiendo} visible={abierto} onEnviar={enviarMensaje} />
+          <ChatWindow mensajes={mensajes} escribiendo={escribiendo} visible={abierto} onEnviar={enviarMensaje} onOpcion={elegirOpcion} />
         </section>
       </div>
     </>

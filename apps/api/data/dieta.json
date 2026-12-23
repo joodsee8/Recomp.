@@ -417,6 +417,1446 @@
       },
       "porcionComunG": 30,
       "marca": "Genérico"
+    },
+    {
+      "alimentoId": "enfrijoladas",
+      "nombre": "Enfrijoladas (3 piezas)",
+      "categoria": "platillo",
+      "macrosPor100g": {
+        "calorias": 137.3,
+        "proteinaG": 4.7,
+        "carbohidratosG": 20.7,
+        "grasasG": 4.0,
+        "fibraG": 3.3
+      },
+      "porcionComunG": 300,
+      "porcionComunNombre": "1 plato (3 piezas)",
+      "marca": "Genérico"
+    },
+    {
+      "alimentoId": "chilaquiles_huevo",
+      "nombre": "Chilaquiles verdes con huevo",
+      "categoria": "platillo",
+      "macrosPor100g": {
+        "calorias": 129.7,
+        "proteinaG": 4.6,
+        "carbohidratosG": 13.7,
+        "grasasG": 6.3,
+        "fibraG": 1.4
+      },
+      "porcionComunG": 350,
+      "porcionComunNombre": "1 plato",
+      "marca": "Genérico"
+    },
+    {
+      "alimentoId": "chilaquiles_pollo",
+      "nombre": "Chilaquiles verdes con pollo",
+      "categoria": "platillo",
+      "macrosPor100g": {
+        "calorias": 122.6,
+        "proteinaG": 7.4,
+        "carbohidratosG": 12.6,
+        "grasasG": 4.7,
+        "fibraG": 1.3
+      },
+      "porcionComunG": 380,
+      "porcionComunNombre": "1 plato",
+      "marca": "Genérico"
+    },
+    {
+      "alimentoId": "chilaquiles_rojos",
+      "nombre": "Chilaquiles rojos con crema y queso",
+      "categoria": "platillo",
+      "macrosPor100g": {
+        "calorias": 127.3,
+        "proteinaG": 3.0,
+        "carbohidratosG": 15.2,
+        "grasasG": 6.1,
+        "fibraG": 1.5
+      },
+      "porcionComunG": 330,
+      "porcionComunNombre": "1 plato",
+      "marca": "Genérico"
+    },
+    {
+      "alimentoId": "huevos_rancheros",
+      "nombre": "Huevos rancheros (2 huevos)",
+      "categoria": "platillo",
+      "macrosPor100g": {
+        "calorias": 125.0,
+        "proteinaG": 5.4,
+        "carbohidratosG": 11.4,
+        "grasasG": 6.4,
+        "fibraG": 1.4
+      },
+      "porcionComunG": 280,
+      "porcionComunNombre": "1 plato (2 huevos)",
+      "marca": "Genérico"
+    },
+    {
+      "alimentoId": "huevos_mexicana",
+      "nombre": "Huevos a la mexicana (2 huevos)",
+      "categoria": "platillo",
+      "macrosPor100g": {
+        "calorias": 107.3,
+        "proteinaG": 5.9,
+        "carbohidratosG": 4.5,
+        "grasasG": 7.3,
+        "fibraG": 0.9
+      },
+      "porcionComunG": 220,
+      "porcionComunNombre": "1 plato (2 huevos)",
+      "marca": "Genérico"
+    },
+    {
+      "alimentoId": "huevos_chorizo",
+      "nombre": "Huevos con chorizo (2 huevos)",
+      "categoria": "platillo",
+      "macrosPor100g": {
+        "calorias": 147.8,
+        "proteinaG": 7.0,
+        "carbohidratosG": 2.6,
+        "grasasG": 12.2,
+        "fibraG": 0.4
+      },
+      "porcionComunG": 230,
+      "porcionComunNombre": "1 plato (2 huevos)",
+      "marca": "Genérico"
+    },
+    {
+      "alimentoId": "huevos_jamon",
+      "nombre": "Huevos con jamón (2 huevos)",
+      "categoria": "platillo",
+      "macrosPor100g": {
+        "calorias": 111.4,
+        "proteinaG": 8.2,
+        "carbohidratosG": 2.3,
+        "grasasG": 7.7,
+        "fibraG": 0.0
+      },
+      "porcionComunG": 220,
+      "porcionComunNombre": "1 plato (2 huevos)",
+      "marca": "Genérico"
+    },
+    {
+      "alimentoId": "huevos_divorciados",
+      "nombre": "Huevos divorciados (2 huevos)",
+      "categoria": "platillo",
+      "macrosPor100g": {
+        "calorias": 122.3,
+        "proteinaG": 5.0,
+        "carbohidratosG": 11.3,
+        "grasasG": 6.3,
+        "fibraG": 1.3
+      },
+      "porcionComunG": 300,
+      "porcionComunNombre": "1 plato (2 huevos)",
+      "marca": "Genérico"
+    },
+    {
+      "alimentoId": "molletes",
+      "nombre": "Molletes con queso (2 mitades)",
+      "categoria": "platillo",
+      "macrosPor100g": {
+        "calorias": 180.0,
+        "proteinaG": 6.4,
+        "carbohidratosG": 26.4,
+        "grasasG": 5.5,
+        "fibraG": 2.7
+      },
+      "porcionComunG": 220,
+      "porcionComunNombre": "2 mitades",
+      "marca": "Genérico"
+    },
+    {
+      "alimentoId": "quesadilla_queso",
+      "nombre": "Quesadilla de queso",
+      "categoria": "antojito",
+      "macrosPor100g": {
+        "calorias": 252.7,
+        "proteinaG": 9.1,
+        "carbohidratosG": 25.5,
+        "grasasG": 12.7,
+        "fibraG": 1.8
+      },
+      "porcionComunG": 110,
+      "porcionComunNombre": "1 pieza",
+      "marca": "Genérico"
+    },
+    {
+      "alimentoId": "quesadilla_pollo",
+      "nombre": "Quesadilla de pollo",
+      "categoria": "antojito",
+      "macrosPor100g": {
+        "calorias": 202.9,
+        "proteinaG": 11.4,
+        "carbohidratosG": 20.0,
+        "grasasG": 8.6,
+        "fibraG": 1.4
+      },
+      "porcionComunG": 140,
+      "porcionComunNombre": "1 pieza",
+      "marca": "Genérico"
+    },
+    {
+      "alimentoId": "sincronizada",
+      "nombre": "Sincronizada de jamón y queso",
+      "categoria": "antojito",
+      "macrosPor100g": {
+        "calorias": 218.9,
+        "proteinaG": 8.9,
+        "carbohidratosG": 23.3,
+        "grasasG": 10.0,
+        "fibraG": 1.7
+      },
+      "porcionComunG": 180,
+      "porcionComunNombre": "1 pieza",
+      "marca": "Genérico"
+    },
+    {
+      "alimentoId": "tacos_canasta",
+      "nombre": "Tacos de canasta (3 tacos)",
+      "categoria": "antojito",
+      "macrosPor100g": {
+        "calorias": 168.6,
+        "proteinaG": 4.3,
+        "carbohidratosG": 22.9,
+        "grasasG": 6.7,
+        "fibraG": 2.4
+      },
+      "porcionComunG": 210,
+      "porcionComunNombre": "3 tacos",
+      "marca": "Genérico"
+    },
+    {
+      "alimentoId": "taco_pastor",
+      "nombre": "Taco al pastor",
+      "categoria": "antojito",
+      "macrosPor100g": {
+        "calorias": 200.0,
+        "proteinaG": 10.0,
+        "carbohidratosG": 20.0,
+        "grasasG": 8.9,
+        "fibraG": 2.2
+      },
+      "porcionComunG": 90,
+      "porcionComunNombre": "1 taco",
+      "marca": "Genérico"
+    },
+    {
+      "alimentoId": "taco_bistec",
+      "nombre": "Taco de bistec",
+      "categoria": "antojito",
+      "macrosPor100g": {
+        "calorias": 188.4,
+        "proteinaG": 11.6,
+        "carbohidratosG": 18.9,
+        "grasasG": 7.4,
+        "fibraG": 2.1
+      },
+      "porcionComunG": 95,
+      "porcionComunNombre": "1 taco",
+      "marca": "Genérico"
+    },
+    {
+      "alimentoId": "taco_suadero",
+      "nombre": "Taco de suadero",
+      "categoria": "antojito",
+      "macrosPor100g": {
+        "calorias": 222.1,
+        "proteinaG": 10.5,
+        "carbohidratosG": 18.9,
+        "grasasG": 11.6,
+        "fibraG": 2.1
+      },
+      "porcionComunG": 95,
+      "porcionComunNombre": "1 taco",
+      "marca": "Genérico"
+    },
+    {
+      "alimentoId": "taco_carnitas",
+      "nombre": "Taco de carnitas",
+      "categoria": "antojito",
+      "macrosPor100g": {
+        "calorias": 231.6,
+        "proteinaG": 10.5,
+        "carbohidratosG": 18.9,
+        "grasasG": 12.6,
+        "fibraG": 2.1
+      },
+      "porcionComunG": 95,
+      "porcionComunNombre": "1 taco",
+      "marca": "Genérico"
+    },
+    {
+      "alimentoId": "taco_barbacoa",
+      "nombre": "Taco de barbacoa",
+      "categoria": "antojito",
+      "macrosPor100g": {
+        "calorias": 207.4,
+        "proteinaG": 11.6,
+        "carbohidratosG": 18.9,
+        "grasasG": 9.5,
+        "fibraG": 2.1
+      },
+      "porcionComunG": 95,
+      "porcionComunNombre": "1 taco",
+      "marca": "Genérico"
+    },
+    {
+      "alimentoId": "torta_jamon",
+      "nombre": "Torta de jamón",
+      "categoria": "antojito",
+      "macrosPor100g": {
+        "calorias": 178.5,
+        "proteinaG": 6.9,
+        "carbohidratosG": 23.8,
+        "grasasG": 6.2,
+        "fibraG": 1.5
+      },
+      "porcionComunG": 260,
+      "porcionComunNombre": "1 torta",
+      "marca": "Genérico"
+    },
+    {
+      "alimentoId": "torta_cubana",
+      "nombre": "Torta cubana",
+      "categoria": "antojito",
+      "macrosPor100g": {
+        "calorias": 183.7,
+        "proteinaG": 7.9,
+        "carbohidratosG": 17.9,
+        "grasasG": 8.9,
+        "fibraG": 1.3
+      },
+      "porcionComunG": 380,
+      "porcionComunNombre": "1 torta",
+      "marca": "Genérico"
+    },
+    {
+      "alimentoId": "torta_milanesa",
+      "nombre": "Torta de milanesa",
+      "categoria": "antojito",
+      "macrosPor100g": {
+        "calorias": 171.5,
+        "proteinaG": 7.9,
+        "carbohidratosG": 20.0,
+        "grasasG": 6.7,
+        "fibraG": 1.5
+      },
+      "porcionComunG": 330,
+      "porcionComunNombre": "1 torta",
+      "marca": "Genérico"
+    },
+    {
+      "alimentoId": "pozole_rojo",
+      "nombre": "Pozole rojo con pollo",
+      "categoria": "platillo",
+      "macrosPor100g": {
+        "calorias": 84.4,
+        "proteinaG": 5.8,
+        "carbohidratosG": 9.3,
+        "grasasG": 2.7,
+        "fibraG": 1.3
+      },
+      "porcionComunG": 450,
+      "porcionComunNombre": "1 plato hondo",
+      "marca": "Genérico"
+    },
+    {
+      "alimentoId": "pozole_puerco",
+      "nombre": "Pozole rojo con puerco",
+      "categoria": "platillo",
+      "macrosPor100g": {
+        "calorias": 98.7,
+        "proteinaG": 5.3,
+        "carbohidratosG": 9.3,
+        "grasasG": 4.4,
+        "fibraG": 1.3
+      },
+      "porcionComunG": 450,
+      "porcionComunNombre": "1 plato hondo",
+      "marca": "Genérico"
+    },
+    {
+      "alimentoId": "menudo",
+      "nombre": "Menudo / pancita",
+      "categoria": "platillo",
+      "macrosPor100g": {
+        "calorias": 67.6,
+        "proteinaG": 4.9,
+        "carbohidratosG": 4.0,
+        "grasasG": 3.6,
+        "fibraG": 0.7
+      },
+      "porcionComunG": 450,
+      "porcionComunNombre": "1 plato hondo",
+      "marca": "Genérico"
+    },
+    {
+      "alimentoId": "birria_res",
+      "nombre": "Birria de res (con consomé)",
+      "categoria": "platillo",
+      "macrosPor100g": {
+        "calorias": 100.0,
+        "proteinaG": 8.0,
+        "carbohidratosG": 3.5,
+        "grasasG": 6.0,
+        "fibraG": 0.5
+      },
+      "porcionComunG": 400,
+      "porcionComunNombre": "1 plato",
+      "marca": "Genérico"
+    },
+    {
+      "alimentoId": "caldo_pollo",
+      "nombre": "Caldo de pollo con verduras",
+      "categoria": "platillo",
+      "macrosPor100g": {
+        "calorias": 64.2,
+        "proteinaG": 6.2,
+        "carbohidratosG": 5.3,
+        "grasasG": 2.0,
+        "fibraG": 0.9
+      },
+      "porcionComunG": 450,
+      "porcionComunNombre": "1 plato hondo",
+      "marca": "Genérico"
+    },
+    {
+      "alimentoId": "caldo_res",
+      "nombre": "Caldo de res con verduras",
+      "categoria": "platillo",
+      "macrosPor100g": {
+        "calorias": 74.2,
+        "proteinaG": 5.8,
+        "carbohidratosG": 5.8,
+        "grasasG": 3.1,
+        "fibraG": 1.1
+      },
+      "porcionComunG": 450,
+      "porcionComunNombre": "1 plato hondo",
+      "marca": "Genérico"
+    },
+    {
+      "alimentoId": "sopa_fideo",
+      "nombre": "Sopa de fideo",
+      "categoria": "platillo",
+      "macrosPor100g": {
+        "calorias": 76.7,
+        "proteinaG": 2.0,
+        "carbohidratosG": 12.7,
+        "grasasG": 2.0,
+        "fibraG": 1.0
+      },
+      "porcionComunG": 300,
+      "porcionComunNombre": "1 plato hondo",
+      "marca": "Genérico"
+    },
+    {
+      "alimentoId": "sopa_tortilla",
+      "nombre": "Sopa de tortilla / azteca",
+      "categoria": "platillo",
+      "macrosPor100g": {
+        "calorias": 93.1,
+        "proteinaG": 2.9,
+        "carbohidratosG": 11.4,
+        "grasasG": 4.0,
+        "fibraG": 1.4
+      },
+      "porcionComunG": 350,
+      "porcionComunNombre": "1 plato hondo",
+      "marca": "Genérico"
+    },
+    {
+      "alimentoId": "arroz_rojo",
+      "nombre": "Arroz rojo mexicano",
+      "categoria": "carbohidrato",
+      "macrosPor100g": {
+        "calorias": 131.7,
+        "proteinaG": 2.2,
+        "carbohidratosG": 24.4,
+        "grasasG": 2.8,
+        "fibraG": 1.1
+      },
+      "porcionComunG": 180,
+      "porcionComunNombre": "1 taza",
+      "marca": "Genérico"
+    },
+    {
+      "alimentoId": "frijoles_refritos",
+      "nombre": "Frijoles refritos",
+      "categoria": "legumbre",
+      "macrosPor100g": {
+        "calorias": 143.3,
+        "proteinaG": 5.3,
+        "carbohidratosG": 20.0,
+        "grasasG": 4.7,
+        "fibraG": 5.3
+      },
+      "porcionComunG": 150,
+      "porcionComunNombre": "1 taza chica",
+      "marca": "Genérico"
+    },
+    {
+      "alimentoId": "frijoles_charros",
+      "nombre": "Frijoles charros",
+      "categoria": "legumbre",
+      "macrosPor100g": {
+        "calorias": 112.8,
+        "proteinaG": 4.8,
+        "carbohidratosG": 14.4,
+        "grasasG": 4.0,
+        "fibraG": 3.6
+      },
+      "porcionComunG": 250,
+      "porcionComunNombre": "1 plato hondo",
+      "marca": "Genérico"
+    },
+    {
+      "alimentoId": "tamal_verde",
+      "nombre": "Tamal verde de pollo",
+      "categoria": "antojito",
+      "macrosPor100g": {
+        "calorias": 201.3,
+        "proteinaG": 5.3,
+        "carbohidratosG": 24.0,
+        "grasasG": 9.3,
+        "fibraG": 2.0
+      },
+      "porcionComunG": 150,
+      "porcionComunNombre": "1 pieza",
+      "marca": "Genérico"
+    },
+    {
+      "alimentoId": "tamal_dulce",
+      "nombre": "Tamal dulce",
+      "categoria": "antojito",
+      "macrosPor100g": {
+        "calorias": 224.3,
+        "proteinaG": 2.9,
+        "carbohidratosG": 37.1,
+        "grasasG": 7.1,
+        "fibraG": 1.4
+      },
+      "porcionComunG": 140,
+      "porcionComunNombre": "1 pieza",
+      "marca": "Genérico"
+    },
+    {
+      "alimentoId": "atole",
+      "nombre": "Atole de maíz",
+      "categoria": "bebida",
+      "macrosPor100g": {
+        "calorias": 73.3,
+        "proteinaG": 1.3,
+        "carbohidratosG": 14.0,
+        "grasasG": 1.3,
+        "fibraG": 0.7
+      },
+      "porcionComunG": 300,
+      "porcionComunNombre": "1 taza grande",
+      "marca": "Genérico"
+    },
+    {
+      "alimentoId": "champurrado",
+      "nombre": "Champurrado",
+      "categoria": "bebida",
+      "macrosPor100g": {
+        "calorias": 91.7,
+        "proteinaG": 1.7,
+        "carbohidratosG": 16.0,
+        "grasasG": 2.3,
+        "fibraG": 1.0
+      },
+      "porcionComunG": 300,
+      "porcionComunNombre": "1 taza grande",
+      "marca": "Genérico"
+    },
+    {
+      "alimentoId": "cafe_olla",
+      "nombre": "Café de olla (con piloncillo)",
+      "categoria": "bebida",
+      "macrosPor100g": {
+        "calorias": 25.6,
+        "proteinaG": 0.0,
+        "carbohidratosG": 6.4,
+        "grasasG": 0.0,
+        "fibraG": 0.0
+      },
+      "porcionComunG": 250,
+      "porcionComunNombre": "1 taza",
+      "marca": "Genérico"
+    },
+    {
+      "alimentoId": "agua_jamaica",
+      "nombre": "Agua de jamaica (con azúcar)",
+      "categoria": "bebida",
+      "macrosPor100g": {
+        "calorias": 32.0,
+        "proteinaG": 0.0,
+        "carbohidratosG": 8.0,
+        "grasasG": 0.0,
+        "fibraG": 0.0
+      },
+      "porcionComunG": 350,
+      "porcionComunNombre": "1 vaso grande",
+      "marca": "Genérico"
+    },
+    {
+      "alimentoId": "agua_horchata",
+      "nombre": "Agua de horchata",
+      "categoria": "bebida",
+      "macrosPor100g": {
+        "calorias": 63.1,
+        "proteinaG": 0.6,
+        "carbohidratosG": 12.0,
+        "grasasG": 1.4,
+        "fibraG": 0.3
+      },
+      "porcionComunG": 350,
+      "porcionComunNombre": "1 vaso grande",
+      "marca": "Genérico"
+    },
+    {
+      "alimentoId": "agua_tamarindo",
+      "nombre": "Agua de tamarindo (con azúcar)",
+      "categoria": "bebida",
+      "macrosPor100g": {
+        "calorias": 36.6,
+        "proteinaG": 0.0,
+        "carbohidratosG": 9.1,
+        "grasasG": 0.0,
+        "fibraG": 0.3
+      },
+      "porcionComunG": 350,
+      "porcionComunNombre": "1 vaso grande",
+      "marca": "Genérico"
+    },
+    {
+      "alimentoId": "refresco_cola",
+      "nombre": "Refresco de cola",
+      "categoria": "bebida",
+      "macrosPor100g": {
+        "calorias": 43.9,
+        "proteinaG": 0.0,
+        "carbohidratosG": 11.0,
+        "grasasG": 0.0,
+        "fibraG": 0.0
+      },
+      "porcionComunG": 355,
+      "porcionComunNombre": "1 lata",
+      "marca": "Genérico"
+    },
+    {
+      "alimentoId": "elote",
+      "nombre": "Elote cocido con mayonesa y queso",
+      "categoria": "antojito",
+      "macrosPor100g": {
+        "calorias": 139.1,
+        "proteinaG": 3.2,
+        "carbohidratosG": 17.3,
+        "grasasG": 6.4,
+        "fibraG": 1.8
+      },
+      "porcionComunG": 220,
+      "porcionComunNombre": "1 pieza",
+      "marca": "Genérico"
+    },
+    {
+      "alimentoId": "esquites",
+      "nombre": "Esquites",
+      "categoria": "antojito",
+      "macrosPor100g": {
+        "calorias": 121.6,
+        "proteinaG": 2.8,
+        "carbohidratosG": 16.8,
+        "grasasG": 4.8,
+        "fibraG": 2.0
+      },
+      "porcionComunG": 250,
+      "porcionComunNombre": "1 vaso",
+      "marca": "Genérico"
+    },
+    {
+      "alimentoId": "tostada_pollo",
+      "nombre": "Tostada de pollo",
+      "categoria": "antojito",
+      "macrosPor100g": {
+        "calorias": 179.2,
+        "proteinaG": 10.8,
+        "carbohidratosG": 18.5,
+        "grasasG": 6.9,
+        "fibraG": 3.1
+      },
+      "porcionComunG": 130,
+      "porcionComunNombre": "1 pieza",
+      "marca": "Genérico"
+    },
+    {
+      "alimentoId": "tostada_tinga",
+      "nombre": "Tostada de tinga",
+      "categoria": "antojito",
+      "macrosPor100g": {
+        "calorias": 186.2,
+        "proteinaG": 9.2,
+        "carbohidratosG": 20.0,
+        "grasasG": 7.7,
+        "fibraG": 3.1
+      },
+      "porcionComunG": 130,
+      "porcionComunNombre": "1 pieza",
+      "marca": "Genérico"
+    },
+    {
+      "alimentoId": "sope",
+      "nombre": "Sope de frijoles con queso",
+      "categoria": "antojito",
+      "macrosPor100g": {
+        "calorias": 181.4,
+        "proteinaG": 5.0,
+        "carbohidratosG": 24.3,
+        "grasasG": 7.1,
+        "fibraG": 2.9
+      },
+      "porcionComunG": 140,
+      "porcionComunNombre": "1 pieza",
+      "marca": "Genérico"
+    },
+    {
+      "alimentoId": "gordita_chicharron",
+      "nombre": "Gordita de chicharrón prensado",
+      "categoria": "antojito",
+      "macrosPor100g": {
+        "calorias": 218.7,
+        "proteinaG": 6.7,
+        "carbohidratosG": 24.0,
+        "grasasG": 10.7,
+        "fibraG": 2.0
+      },
+      "porcionComunG": 150,
+      "porcionComunNombre": "1 pieza",
+      "marca": "Genérico"
+    },
+    {
+      "alimentoId": "pambazo",
+      "nombre": "Pambazo de papa con chorizo",
+      "categoria": "antojito",
+      "macrosPor100g": {
+        "calorias": 172.9,
+        "proteinaG": 4.3,
+        "carbohidratosG": 22.9,
+        "grasasG": 7.1,
+        "fibraG": 1.8
+      },
+      "porcionComunG": 280,
+      "porcionComunNombre": "1 pieza",
+      "marca": "Genérico"
+    },
+    {
+      "alimentoId": "enchiladas_verdes",
+      "nombre": "Enchiladas verdes de pollo (3 piezas)",
+      "categoria": "platillo",
+      "macrosPor100g": {
+        "calorias": 128.6,
+        "proteinaG": 7.4,
+        "carbohidratosG": 13.1,
+        "grasasG": 5.1,
+        "fibraG": 1.4
+      },
+      "porcionComunG": 350,
+      "porcionComunNombre": "1 plato (3 piezas)",
+      "marca": "Genérico"
+    },
+    {
+      "alimentoId": "enchiladas_rojas",
+      "nombre": "Enchiladas rojas de queso (3 piezas)",
+      "categoria": "platillo",
+      "macrosPor100g": {
+        "calorias": 126.7,
+        "proteinaG": 4.2,
+        "carbohidratosG": 15.2,
+        "grasasG": 5.5,
+        "fibraG": 1.5
+      },
+      "porcionComunG": 330,
+      "porcionComunNombre": "1 plato (3 piezas)",
+      "marca": "Genérico"
+    },
+    {
+      "alimentoId": "entomatadas",
+      "nombre": "Entomatadas (3 piezas)",
+      "categoria": "platillo",
+      "macrosPor100g": {
+        "calorias": 114.4,
+        "proteinaG": 3.8,
+        "carbohidratosG": 15.0,
+        "grasasG": 4.4,
+        "fibraG": 1.6
+      },
+      "porcionComunG": 320,
+      "porcionComunNombre": "1 plato (3 piezas)",
+      "marca": "Genérico"
+    },
+    {
+      "alimentoId": "milanesa_pollo",
+      "nombre": "Milanesa de pollo empanizada",
+      "categoria": "proteina",
+      "macrosPor100g": {
+        "calorias": 181.1,
+        "proteinaG": 18.9,
+        "carbohidratosG": 8.9,
+        "grasasG": 7.8,
+        "fibraG": 0.6
+      },
+      "porcionComunG": 180,
+      "porcionComunNombre": "1 pieza",
+      "marca": "Genérico"
+    },
+    {
+      "alimentoId": "milanesa_res",
+      "nombre": "Milanesa de res empanizada",
+      "categoria": "proteina",
+      "macrosPor100g": {
+        "calorias": 196.7,
+        "proteinaG": 17.8,
+        "carbohidratosG": 8.9,
+        "grasasG": 10.0,
+        "fibraG": 0.6
+      },
+      "porcionComunG": 180,
+      "porcionComunNombre": "1 pieza",
+      "marca": "Genérico"
+    },
+    {
+      "alimentoId": "carne_asada",
+      "nombre": "Carne asada",
+      "categoria": "proteina",
+      "macrosPor100g": {
+        "calorias": 187.0,
+        "proteinaG": 22.0,
+        "carbohidratosG": 0.0,
+        "grasasG": 11.0,
+        "fibraG": 0.0
+      },
+      "porcionComunG": 200,
+      "porcionComunNombre": "1 porción",
+      "marca": "Genérico"
+    },
+    {
+      "alimentoId": "pollo_rostizado",
+      "nombre": "Pollo rostizado (con piel)",
+      "categoria": "proteina",
+      "macrosPor100g": {
+        "calorias": 171.8,
+        "proteinaG": 16.4,
+        "carbohidratosG": 0.0,
+        "grasasG": 11.8,
+        "fibraG": 0.0
+      },
+      "porcionComunG": 220,
+      "porcionComunNombre": "1 cuarto de pollo",
+      "marca": "Genérico"
+    },
+    {
+      "alimentoId": "chicharron_salsa",
+      "nombre": "Chicharrón en salsa verde",
+      "categoria": "platillo",
+      "macrosPor100g": {
+        "calorias": 145.6,
+        "proteinaG": 7.2,
+        "carbohidratosG": 4.0,
+        "grasasG": 11.2,
+        "fibraG": 0.8
+      },
+      "porcionComunG": 250,
+      "porcionComunNombre": "1 plato",
+      "marca": "Genérico"
+    },
+    {
+      "alimentoId": "nopales",
+      "nombre": "Nopales guisados",
+      "categoria": "vegetal",
+      "macrosPor100g": {
+        "calorias": 44.7,
+        "proteinaG": 1.3,
+        "carbohidratosG": 5.3,
+        "grasasG": 2.0,
+        "fibraG": 2.7
+      },
+      "porcionComunG": 150,
+      "porcionComunNombre": "1 taza",
+      "marca": "Genérico"
+    },
+    {
+      "alimentoId": "rajas_crema",
+      "nombre": "Rajas con crema",
+      "categoria": "platillo",
+      "macrosPor100g": {
+        "calorias": 125.0,
+        "proteinaG": 3.0,
+        "carbohidratosG": 8.0,
+        "grasasG": 9.0,
+        "fibraG": 1.5
+      },
+      "porcionComunG": 200,
+      "porcionComunNombre": "1 plato chico",
+      "marca": "Genérico"
+    },
+    {
+      "alimentoId": "tinga_pollo",
+      "nombre": "Tinga de pollo",
+      "categoria": "platillo",
+      "macrosPor100g": {
+        "calorias": 121.0,
+        "proteinaG": 12.0,
+        "carbohidratosG": 7.0,
+        "grasasG": 5.0,
+        "fibraG": 1.5
+      },
+      "porcionComunG": 200,
+      "porcionComunNombre": "1 plato chico",
+      "marca": "Genérico"
+    },
+    {
+      "alimentoId": "picadillo",
+      "nombre": "Picadillo de res con papa",
+      "categoria": "platillo",
+      "macrosPor100g": {
+        "calorias": 131.2,
+        "proteinaG": 9.6,
+        "carbohidratosG": 8.8,
+        "grasasG": 6.4,
+        "fibraG": 1.2
+      },
+      "porcionComunG": 250,
+      "porcionComunNombre": "1 plato",
+      "marca": "Genérico"
+    },
+    {
+      "alimentoId": "albondigas",
+      "nombre": "Albóndigas en chipotle (3 piezas)",
+      "categoria": "platillo",
+      "macrosPor100g": {
+        "calorias": 105.0,
+        "proteinaG": 7.5,
+        "carbohidratosG": 7.5,
+        "grasasG": 5.0,
+        "fibraG": 0.9
+      },
+      "porcionComunG": 320,
+      "porcionComunNombre": "1 plato (3 piezas)",
+      "marca": "Genérico"
+    },
+    {
+      "alimentoId": "mole_pollo",
+      "nombre": "Mole poblano con pollo",
+      "categoria": "platillo",
+      "macrosPor100g": {
+        "calorias": 135.3,
+        "proteinaG": 8.9,
+        "carbohidratosG": 9.5,
+        "grasasG": 6.8,
+        "fibraG": 1.3
+      },
+      "porcionComunG": 380,
+      "porcionComunNombre": "1 plato",
+      "marca": "Genérico"
+    },
+    {
+      "alimentoId": "cochinita",
+      "nombre": "Cochinita pibil",
+      "categoria": "platillo",
+      "macrosPor100g": {
+        "calorias": 143.2,
+        "proteinaG": 11.2,
+        "carbohidratosG": 4.8,
+        "grasasG": 8.8,
+        "fibraG": 0.8
+      },
+      "porcionComunG": 250,
+      "porcionComunNombre": "1 plato chico",
+      "marca": "Genérico"
+    },
+    {
+      "alimentoId": "chiles_rellenos",
+      "nombre": "Chile relleno de queso",
+      "categoria": "platillo",
+      "macrosPor100g": {
+        "calorias": 125.0,
+        "proteinaG": 5.0,
+        "carbohidratosG": 8.6,
+        "grasasG": 7.9,
+        "fibraG": 1.1
+      },
+      "porcionComunG": 280,
+      "porcionComunNombre": "1 pieza",
+      "marca": "Genérico"
+    },
+    {
+      "alimentoId": "pescado_veracruzana",
+      "nombre": "Pescado a la veracruzana",
+      "categoria": "platillo",
+      "macrosPor100g": {
+        "calorias": 100.0,
+        "proteinaG": 11.3,
+        "carbohidratosG": 4.7,
+        "grasasG": 4.0,
+        "fibraG": 1.0
+      },
+      "porcionComunG": 300,
+      "porcionComunNombre": "1 plato",
+      "marca": "Genérico"
+    },
+    {
+      "alimentoId": "camarones_diabla",
+      "nombre": "Camarones a la diabla",
+      "categoria": "platillo",
+      "macrosPor100g": {
+        "calorias": 114.4,
+        "proteinaG": 11.2,
+        "carbohidratosG": 4.8,
+        "grasasG": 5.6,
+        "fibraG": 0.8
+      },
+      "porcionComunG": 250,
+      "porcionComunNombre": "1 plato",
+      "marca": "Genérico"
+    },
+    {
+      "alimentoId": "concha",
+      "nombre": "Concha (pan dulce)",
+      "categoria": "dulce",
+      "macrosPor100g": {
+        "calorias": 390.0,
+        "proteinaG": 6.2,
+        "carbohidratosG": 57.5,
+        "grasasG": 15.0,
+        "fibraG": 2.5
+      },
+      "porcionComunG": 80,
+      "porcionComunNombre": "1 pieza",
+      "marca": "Genérico"
+    },
+    {
+      "alimentoId": "pan_dulce",
+      "nombre": "Pan dulce surtido",
+      "categoria": "dulce",
+      "macrosPor100g": {
+        "calorias": 391.2,
+        "proteinaG": 6.2,
+        "carbohidratosG": 55.0,
+        "grasasG": 16.2,
+        "fibraG": 2.5
+      },
+      "porcionComunG": 80,
+      "porcionComunNombre": "1 pieza",
+      "marca": "Genérico"
+    },
+    {
+      "alimentoId": "bolillo",
+      "nombre": "Bolillo",
+      "categoria": "carbohidrato",
+      "macrosPor100g": {
+        "calorias": 265.7,
+        "proteinaG": 8.6,
+        "carbohidratosG": 51.4,
+        "grasasG": 2.9,
+        "fibraG": 2.9
+      },
+      "porcionComunG": 70,
+      "porcionComunNombre": "1 pieza",
+      "marca": "Genérico"
+    },
+    {
+      "alimentoId": "tortilla_harina",
+      "nombre": "Tortilla de harina",
+      "categoria": "carbohidrato",
+      "macrosPor100g": {
+        "calorias": 331.1,
+        "proteinaG": 8.9,
+        "carbohidratosG": 48.9,
+        "grasasG": 11.1,
+        "fibraG": 2.2
+      },
+      "porcionComunG": 45,
+      "porcionComunNombre": "1 pieza",
+      "marca": "Genérico"
+    },
+    {
+      "alimentoId": "queso_oaxaca",
+      "nombre": "Queso Oaxaca / quesillo",
+      "categoria": "lacteo",
+      "macrosPor100g": {
+        "calorias": 286.7,
+        "proteinaG": 23.3,
+        "carbohidratosG": 3.3,
+        "grasasG": 20.0,
+        "fibraG": 0.0
+      },
+      "porcionComunG": 30,
+      "porcionComunNombre": "1 rebanada (30 g)",
+      "marca": "Genérico"
+    },
+    {
+      "alimentoId": "queso_fresco",
+      "nombre": "Queso fresco",
+      "categoria": "lacteo",
+      "macrosPor100g": {
+        "calorias": 273.3,
+        "proteinaG": 20.0,
+        "carbohidratosG": 3.3,
+        "grasasG": 20.0,
+        "fibraG": 0.0
+      },
+      "porcionComunG": 30,
+      "porcionComunNombre": "1 rebanada (30 g)",
+      "marca": "Genérico"
+    },
+    {
+      "alimentoId": "crema",
+      "nombre": "Crema ácida",
+      "categoria": "lacteo",
+      "macrosPor100g": {
+        "calorias": 206.7,
+        "proteinaG": 3.3,
+        "carbohidratosG": 3.3,
+        "grasasG": 20.0,
+        "fibraG": 0.0
+      },
+      "porcionComunG": 30,
+      "porcionComunNombre": "2 cucharadas",
+      "marca": "Genérico"
+    },
+    {
+      "alimentoId": "leche_entera",
+      "nombre": "Leche entera",
+      "categoria": "lacteo",
+      "macrosPor100g": {
+        "calorias": 60.8,
+        "proteinaG": 3.2,
+        "carbohidratosG": 4.8,
+        "grasasG": 3.2,
+        "fibraG": 0.0
+      },
+      "porcionComunG": 250,
+      "porcionComunNombre": "1 vaso",
+      "marca": "Genérico"
+    },
+    {
+      "alimentoId": "yogur_natural",
+      "nombre": "Yogur natural",
+      "categoria": "lacteo",
+      "macrosPor100g": {
+        "calorias": 81.2,
+        "proteinaG": 5.3,
+        "carbohidratosG": 7.1,
+        "grasasG": 3.5,
+        "fibraG": 0.0
+      },
+      "porcionComunG": 170,
+      "porcionComunNombre": "1 vasito",
+      "marca": "Genérico"
+    },
+    {
+      "alimentoId": "licuado_platano",
+      "nombre": "Licuado de plátano con leche",
+      "categoria": "bebida",
+      "macrosPor100g": {
+        "calorias": 96.6,
+        "proteinaG": 2.9,
+        "carbohidratosG": 14.9,
+        "grasasG": 2.9,
+        "fibraG": 1.1
+      },
+      "porcionComunG": 350,
+      "porcionComunNombre": "1 vaso grande",
+      "marca": "Genérico"
+    },
+    {
+      "alimentoId": "avena_cocida",
+      "nombre": "Avena cocida con leche",
+      "categoria": "carbohidrato",
+      "macrosPor100g": {
+        "calorias": 101.3,
+        "proteinaG": 3.3,
+        "carbohidratosG": 16.0,
+        "grasasG": 2.7,
+        "fibraG": 2.0
+      },
+      "porcionComunG": 300,
+      "porcionComunNombre": "1 plato hondo",
+      "marca": "Genérico"
+    },
+    {
+      "alimentoId": "sardina",
+      "nombre": "Sardinas en tomate",
+      "categoria": "proteina",
+      "macrosPor100g": {
+        "calorias": 196.0,
+        "proteinaG": 20.0,
+        "carbohidratosG": 2.0,
+        "grasasG": 12.0,
+        "fibraG": 0.0
+      },
+      "porcionComunG": 100,
+      "porcionComunNombre": "1 lata chica escurrida",
+      "marca": "Genérico"
+    },
+    {
+      "alimentoId": "chorizo",
+      "nombre": "Chorizo de cerdo",
+      "categoria": "proteina",
+      "macrosPor100g": {
+        "calorias": 426.7,
+        "proteinaG": 13.3,
+        "carbohidratosG": 3.3,
+        "grasasG": 40.0,
+        "fibraG": 0.0
+      },
+      "porcionComunG": 60,
+      "porcionComunNombre": "1 porción (60 g)",
+      "marca": "Genérico"
+    },
+    {
+      "alimentoId": "jamon_cerdo",
+      "nombre": "Jamón de cerdo",
+      "categoria": "proteina",
+      "macrosPor100g": {
+        "calorias": 180.0,
+        "proteinaG": 17.5,
+        "carbohidratosG": 5.0,
+        "grasasG": 10.0,
+        "fibraG": 0.0
+      },
+      "porcionComunG": 40,
+      "porcionComunNombre": "2 rebanadas",
+      "marca": "Genérico"
+    },
+    {
+      "alimentoId": "salchicha",
+      "nombre": "Salchicha",
+      "categoria": "proteina",
+      "macrosPor100g": {
+        "calorias": 280.0,
+        "proteinaG": 12.0,
+        "carbohidratosG": 4.0,
+        "grasasG": 24.0,
+        "fibraG": 0.0
+      },
+      "porcionComunG": 50,
+      "porcionComunNombre": "1 pieza",
+      "marca": "Genérico"
+    },
+    {
+      "alimentoId": "tocino",
+      "nombre": "Tocino",
+      "categoria": "grasa",
+      "macrosPor100g": {
+        "calorias": 413.3,
+        "proteinaG": 13.3,
+        "carbohidratosG": 0.0,
+        "grasasG": 40.0,
+        "fibraG": 0.0
+      },
+      "porcionComunG": 30,
+      "porcionComunNombre": "2 tiras",
+      "marca": "Genérico"
+    },
+    {
+      "alimentoId": "mango",
+      "nombre": "Mango",
+      "categoria": "fruta",
+      "macrosPor100g": {
+        "calorias": 68.5,
+        "proteinaG": 1.0,
+        "carbohidratosG": 15.0,
+        "grasasG": 0.5,
+        "fibraG": 1.5
+      },
+      "porcionComunG": 200,
+      "porcionComunNombre": "1 pieza",
+      "marca": "Genérico"
+    },
+    {
+      "alimentoId": "papaya",
+      "nombre": "Papaya",
+      "categoria": "fruta",
+      "macrosPor100g": {
+        "calorias": 46.0,
+        "proteinaG": 0.5,
+        "carbohidratosG": 11.0,
+        "grasasG": 0.0,
+        "fibraG": 1.5
+      },
+      "porcionComunG": 200,
+      "porcionComunNombre": "1 taza grande",
+      "marca": "Genérico"
+    },
+    {
+      "alimentoId": "sandia",
+      "nombre": "Sandía",
+      "categoria": "fruta",
+      "macrosPor100g": {
+        "calorias": 33.3,
+        "proteinaG": 0.7,
+        "carbohidratosG": 7.7,
+        "grasasG": 0.0,
+        "fibraG": 0.3
+      },
+      "porcionComunG": 300,
+      "porcionComunNombre": "1 plato",
+      "marca": "Genérico"
+    },
+    {
+      "alimentoId": "naranja",
+      "nombre": "Naranja",
+      "categoria": "fruta",
+      "macrosPor100g": {
+        "calorias": 53.3,
+        "proteinaG": 1.1,
+        "carbohidratosG": 12.2,
+        "grasasG": 0.0,
+        "fibraG": 2.2
+      },
+      "porcionComunG": 180,
+      "porcionComunNombre": "1 pieza",
+      "marca": "Genérico"
+    },
+    {
+      "alimentoId": "jicama",
+      "nombre": "Jícama con limón y chile",
+      "categoria": "vegetal",
+      "macrosPor100g": {
+        "calorias": 38.0,
+        "proteinaG": 0.5,
+        "carbohidratosG": 9.0,
+        "grasasG": 0.0,
+        "fibraG": 5.0
+      },
+      "porcionComunG": 200,
+      "porcionComunNombre": "1 plato",
+      "marca": "Genérico"
+    },
+    {
+      "alimentoId": "pepino",
+      "nombre": "Pepino con limón y chile",
+      "categoria": "vegetal",
+      "macrosPor100g": {
+        "calorias": 16.0,
+        "proteinaG": 0.5,
+        "carbohidratosG": 3.5,
+        "grasasG": 0.0,
+        "fibraG": 0.5
+      },
+      "porcionComunG": 200,
+      "porcionComunNombre": "1 plato",
+      "marca": "Genérico"
+    },
+    {
+      "alimentoId": "salsa_verde",
+      "nombre": "Salsa verde",
+      "categoria": "vegetal",
+      "macrosPor100g": {
+        "calorias": 33.3,
+        "proteinaG": 1.7,
+        "carbohidratosG": 6.7,
+        "grasasG": 0.0,
+        "fibraG": 1.7
+      },
+      "porcionComunG": 60,
+      "porcionComunNombre": "1/4 de taza",
+      "marca": "Genérico"
+    },
+    {
+      "alimentoId": "guacamole",
+      "nombre": "Guacamole",
+      "categoria": "grasa",
+      "macrosPor100g": {
+        "calorias": 179.0,
+        "proteinaG": 2.0,
+        "carbohidratosG": 9.0,
+        "grasasG": 15.0,
+        "fibraG": 7.0
+      },
+      "porcionComunG": 100,
+      "porcionComunNombre": "1/2 taza",
+      "marca": "Genérico"
+    },
+    {
+      "alimentoId": "cacahuates",
+      "nombre": "Cacahuates tostados",
+      "categoria": "grasa",
+      "macrosPor100g": {
+        "calorias": 623.3,
+        "proteinaG": 26.7,
+        "carbohidratosG": 16.7,
+        "grasasG": 50.0,
+        "fibraG": 6.7
+      },
+      "porcionComunG": 30,
+      "porcionComunNombre": "1 puñado (30 g)",
+      "marca": "Genérico"
+    },
+    {
+      "alimentoId": "tortilla_chips",
+      "nombre": "Totopos",
+      "categoria": "carbohidrato",
+      "macrosPor100g": {
+        "calorias": 492.5,
+        "proteinaG": 7.5,
+        "carbohidratosG": 65.0,
+        "grasasG": 22.5,
+        "fibraG": 5.0
+      },
+      "porcionComunG": 40,
+      "porcionComunNombre": "1 puñado (40 g)",
+      "marca": "Genérico"
+    },
+    {
+      "alimentoId": "flan",
+      "nombre": "Flan napolitano",
+      "categoria": "dulce",
+      "macrosPor100g": {
+        "calorias": 193.3,
+        "proteinaG": 5.0,
+        "carbohidratosG": 28.3,
+        "grasasG": 6.7,
+        "fibraG": 0.0
+      },
+      "porcionComunG": 120,
+      "porcionComunNombre": "1 rebanada",
+      "marca": "Genérico"
+    },
+    {
+      "alimentoId": "gelatina",
+      "nombre": "Gelatina",
+      "categoria": "dulce",
+      "macrosPor100g": {
+        "calorias": 77.3,
+        "proteinaG": 2.0,
+        "carbohidratosG": 17.3,
+        "grasasG": 0.0,
+        "fibraG": 0.0
+      },
+      "porcionComunG": 150,
+      "porcionComunNombre": "1 vasito",
+      "marca": "Genérico"
+    },
+    {
+      "alimentoId": "arroz_con_leche",
+      "nombre": "Arroz con leche",
+      "categoria": "dulce",
+      "macrosPor100g": {
+        "calorias": 121.0,
+        "proteinaG": 2.5,
+        "carbohidratosG": 21.0,
+        "grasasG": 3.0,
+        "fibraG": 0.5
+      },
+      "porcionComunG": 200,
+      "porcionComunNombre": "1 plato chico",
+      "marca": "Genérico"
     }
   ],
   "comidas": [

@@ -22,6 +22,47 @@ export interface ResultadoAccionChat {
   datos: Record<string, unknown>;
 }
 
+export type AccionOpcionChat =
+  | { tipo: 'registrar_alimento'; alimentoId: string; cantidadG: number; etiquetaCantidad?: string }
+  | { tipo: 'preguntar_cantidad'; alimentoId: string };
+
+export interface OpcionChat {
+  etiqueta: string;
+  texto: string;
+  accion?: AccionOpcionChat;
+}
+
+export interface AlimentoParaOpciones {
+  alimentoId: string;
+  nombre: string;
+  porcionComunG?: number;
+  porcionComunNombre?: string;
+}
+
+export function construirOpcionesCantidad(alimento: AlimentoParaOpciones): OpcionChat[] {
+  const opciones: OpcionChat[] = [];
+  const porcionG = alimento.porcionComunG;
+  if (porcionG && porcionG > 0) {
+    const nombrePorcion = alimento.porcionComunNombre?.trim() || '1 porción';
+    for (const piezas of [1, 2]) {
+      const gramos = Math.round(porcionG * piezas);
+      const etiquetaCantidad = piezas === 1 ? nombrePorcion : `${piezas} × ${nombrePorcion}`;
+      opciones.push({
+        etiqueta: `${etiquetaCantidad} (${gramos} g)`,
+        texto: `${etiquetaCantidad} de ${alimento.nombre}`,
+        accion: { tipo: 'registrar_alimento', alimentoId: alimento.alimentoId, cantidadG: gramos, etiquetaCantidad }
+      });
+    }
+  }
+  opciones.push({
+    etiqueta: '100 g',
+    texto: `100 g de ${alimento.nombre}`,
+    accion: { tipo: 'registrar_alimento', alimentoId: alimento.alimentoId, cantidadG: 100 }
+  });
+  opciones.push({ etiqueta: 'Otra cantidad', texto: `Otra cantidad de ${alimento.nombre}` });
+  return opciones.slice(0, 4);
+}
+
 interface MacrosResumen {
   calorias: number;
   proteinaG: number;
@@ -38,7 +79,7 @@ interface DatosResumenDia {
 }
 
 interface DatosAlimentoRegistrado extends DatosResumenDia {
-  alimentoRegistrado: { nombre: string; cantidadG: number; macros: MacrosResumen };
+  alimentoRegistrado: { nombre: string; cantidadG: number; macros: MacrosResumen; etiquetaCantidad?: string };
 }
 
 interface DatosAlimentoEliminado extends DatosResumenDia {
@@ -57,8 +98,11 @@ export function redactarRespuestaLocal(resultado: ResultadoAccionChat): string {
   switch (resultado.tipo) {
     case 'alimento_registrado': {
       const d = datos as unknown as DatosAlimentoRegistrado;
+      const cantidadTexto = d.alimentoRegistrado.etiquetaCantidad
+        ? `${d.alimentoRegistrado.etiquetaCantidad} (${d.alimentoRegistrado.cantidadG} g)`
+        : `${d.alimentoRegistrado.cantidadG} g`;
       return (
-        `Listo, registré ${d.alimentoRegistrado.cantidadG} g de ${d.alimentoRegistrado.nombre} ` +
+        `Listo, registré ${cantidadTexto} de ${d.alimentoRegistrado.nombre} ` +
         `(${d.alimentoRegistrado.macros.calorias} kcal, ${d.alimentoRegistrado.macros.proteinaG} g de proteína). ` +
         `Te quedan ${d.restante.calorias} kcal y ${d.restante.proteinaG} g de proteína hoy.`
       );

@@ -9,6 +9,7 @@ interface DietaJsonAlimento {
   alimentoId: string;
   nombre: string;
   categoria: string;
+  marca?: string;
   macrosPor100g: IMacrosPor100g;
   porcionComunG?: number;
   porcionComunNombre?: string;
@@ -17,8 +18,10 @@ interface DietaJsonAlimento {
 interface DietaJsonComida {
   comidaId: string;
   nombre: string;
+  tipo?: string;
   horarioSugerido?: string;
   ingredientes: IIngredienteDeComida[];
+  notas?: string;
 }
 
 interface DietaJson {
@@ -29,7 +32,6 @@ interface DietaJson {
 const RUTA_DIETA_JSON = path.join(__dirname, '..', '..', 'data', 'dieta.json');
 
 export async function seedDieta(rutaArchivo: string = RUTA_DIETA_JSON): Promise<void> {
-  console.log(`[seedDieta] leyendo ${rutaArchivo}`);
   const contenidoRaw = await readFile(rutaArchivo, 'utf-8');
   const dieta = JSON.parse(contenidoRaw) as DietaJson;
 
@@ -37,20 +39,32 @@ export async function seedDieta(rutaArchivo: string = RUTA_DIETA_JSON): Promise<
     throw new Error('dieta.json no contiene un array "alimentos" válido o está vacío');
   }
 
-  const borradoAlimentos = await Alimento.deleteMany({});
-  console.log(`[seedDieta] Alimento: colección limpiada (${borradoAlimentos.deletedCount} eliminados)`);
-
-  const alimentosInsertados = await Alimento.insertMany(dieta.alimentos, { ordered: true });
-  console.log(`[seedDieta] Alimento: ${alimentosInsertados.length} documentos insertados`);
+  const resultadoAlimentos = await Alimento.bulkWrite(
+    dieta.alimentos.map((alimento) => ({
+      updateOne: {
+        filter: { alimentoId: alimento.alimentoId },
+        update: { $set: { ...alimento, esPersonalizado: false } },
+        upsert: true
+      }
+    }))
+  );
+  console.log(
+    `[seedDieta] Alimento: ${resultadoAlimentos.upsertedCount} nuevos, ${resultadoAlimentos.modifiedCount} actualizados`
+  );
 
   if (Array.isArray(dieta.comidas) && dieta.comidas.length > 0) {
-    const borradoComidas = await Comida.deleteMany({});
-    console.log(`[seedDieta] Comida: colección limpiada (${borradoComidas.deletedCount} eliminados)`);
-
-    const comidasInsertadas = await Comida.insertMany(dieta.comidas, { ordered: true });
-    console.log(`[seedDieta] Comida: ${comidasInsertadas.length} documentos insertados`);
-  } else {
-    console.log('[seedDieta] dieta.json no trae "comidas" (o viene vacío) — paso omitido');
+    const resultadoComidas = await Comida.bulkWrite(
+      dieta.comidas.map((comida) => ({
+        updateOne: {
+          filter: { comidaId: comida.comidaId },
+          update: { $set: comida },
+          upsert: true
+        }
+      }))
+    );
+    console.log(
+      `[seedDieta] Comida: ${resultadoComidas.upsertedCount} nuevas, ${resultadoComidas.modifiedCount} actualizadas`
+    );
   }
 }
 
@@ -60,7 +74,6 @@ async function ejecutarComoScript(): Promise<void> {
     await seedDieta();
     console.log('[seedDieta] completado con éxito');
     await mongoose.disconnect();
-    console.log('[seedDieta] conexión a MongoDB cerrada');
     process.exit(0);
   } catch (error) {
     console.error('[seedDieta] error durante el seed:', error);
