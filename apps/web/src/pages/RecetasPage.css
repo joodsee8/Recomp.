@@ -1,0 +1,154 @@
+.recetas-pagina {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+}
+
+.recetas-azar {
+  width: 100%;
+}
+
+.recetas-filtros {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+}
+
+.recetas-chip {
+  min-height: var(--toque);
+  padding: var(--space-2) var(--space-3);
+  border: var(--borde) solid var(--color-border);
+  border-radius: var(--radius-sm);
+  background: var(--color-surface);
+  color: var(--color-text-muted);
+  font-size: 0.95rem;
+  cursor: pointer;
+}
+
+.recetas-chip--activo {
+  background: var(--color-moneda);
+  border-color: var(--color-contorno);
+  color: var(--color-tinta);
+}
+
+.recetas-mensaje {
+  color: var(--color-exito);
+  background: var(--color-exito-bg);
+  border: var(--borde) solid var(--color-exito);
+  border-radius: var(--radius-sm);
+  padding: var(--space-3) var(--space-4);
+  font-weight: 700;
+}
+
+.recetas-lista {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+
+.recetas-tarjeta {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  scroll-margin-top: var(--space-4);
+}
+
+.recetas-tarjeta--elegida {
+  border-color: var(--color-moneda);
+}
+
+.recetas-encabezado {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--space-1);
+  padding: 0;
+  border: none;
+  background: none;
+  color: var(--color-text);
+  text-align: left;
+  cursor: pointer;
+}
+
+.recetas-nombre {
+  font-size: 1.15rem;
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+.recetas-meta {
+  color: var(--color-text-muted);
+  font-size: 0.9rem;
+}
+
+.recetas-macros {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+.recetas-kcal {
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: var(--color-moneda);
+}
+
+.recetas-macro {
+  padding: 2px var(--space-2);
+  border-radius: 6px;
+  font-family: var(--font-display);
+  font-size: 0.9rem;
+  font-weight: 700;
+}
+
+.recetas-macro--proteina {
+  background: var(--color-proteina-bg);
+  color: var(--color-proteina);
+}
+
+.recetas-macro--carbos {
+  background: var(--color-carbos-bg);
+  color: var(--color-carbos);
+}
+
+.recetas-macro--grasa {
+  background: var(--color-grasa-bg);
+  color: var(--color-grasa);
+}
+
+.recetas-etiquetas {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+}
+
+.recetas-etiqueta {
+  padding: 2px var(--space-2);
+  border: 2px solid var(--color-border);
+  border-radius: 6px;
+  color: var(--color-text-muted);
+  font-size: 0.85rem;
+  font-weight: 700;
+}
+
+.recetas-detalle {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  border-top: 2px solid var(--color-border);
+  padding-top: var(--space-3);
+}
+
+.recetas-ingredientes,
+.recetas-pasos {
+  margin: 0;
+  padding-left: var(--space-5);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+}
+
+.recetas-registrar {
+  width: 100%;
+}
